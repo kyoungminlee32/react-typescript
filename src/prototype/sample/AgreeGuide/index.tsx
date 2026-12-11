@@ -85,9 +85,16 @@ export const AgreeGuide = () => {
     }
   }, []);
 
+  // const handleOpenSubItemMore = useCallback(
+  //   (item: AgreeSubItemData) => {
+  //     if (!POPUP_TRIGGER_IDS.has(item.id)) return;
+  //     handleOpenByKey(item.id);
+  //   },
+  //   [handleOpenByKey]
+  // );
   const handleOpenSubItemMore = useCallback(
     (item: AgreeSubItemData) => {
-      if (!POPUP_TRIGGER_IDS.has(item.id)) return;
+      console.log('더보기 클릭 item:', item);
       handleOpenByKey(item.id);
     },
     [handleOpenByKey]
@@ -155,7 +162,7 @@ export const AgreeGuide = () => {
 
               <UiAgreeCheck
                 id='totalCheck'
-                label='필수 전체 동의'
+                label='필수 전체 동의1'
                 className='-sm -active'
                 checked={isGroupAllChecked(SUB_AGREE_ITEMS)}
                 onChange={handleGroupAllChange(SUB_AGREE_ITEMS)}
@@ -170,7 +177,7 @@ export const AgreeGuide = () => {
 
               <UiAgreeCheck
                 id='totalCheck2'
-                label='필수 전체 동의'
+                label='필수 전체 동의2'
                 className='-sm -active'
                 checked={isGroupAllChecked(SUB_AGREE_ITEMS2)}
                 onChange={handleGroupAllChange(SUB_AGREE_ITEMS2)}
@@ -179,13 +186,13 @@ export const AgreeGuide = () => {
                   items={SUB_AGREE_ITEMS2}
                   values={checkboxes}
                   onItemChange={handleCheckboxChange}
-                  more={true}
+                  more={false}
                 />
               </UiAgreeCheck>
 
               <UiAgreeSlide
                 id='totalCheck3'
-                label='필수 전체 동의'
+                label='필수 전체 동의3'
                 defaultOpen={true}
                 checked={isGroupAllChecked(SUB_AGREE_ITEMS3)}
                 onChange={handleGroupAllChange(SUB_AGREE_ITEMS3)}

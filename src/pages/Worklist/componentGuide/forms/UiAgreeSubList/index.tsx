@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useState } from 'react';
+import React, { useCallback } from 'react';
 import { UiCheckbox } from '../../forms/UiCheckbox';
 import style from './style.module.css';
 
@@ -25,77 +25,42 @@ export const UiAgreeSubList = ({
   more = false,
   text,
 }: UiAgreeSubListProps) => {
-  const [internalValues, setInternalValues] = useState<Record<string, boolean>>(
-    () => {
-      const initial: Record<string, boolean> = {};
-      items.forEach((item) => {
-        if (item.checked) {
-          initial[item.id] = true;
-        }
-      });
-      return initial;
-    }
-  );
-
-  useEffect(() => {
-    if (!values) return;
-    setInternalValues((prev) => ({
-      ...prev,
-      ...values,
-    }));
-  }, [values]);
-
   const handleToggleItem = useCallback(
     (item: AgreeSubItemData, currentChecked: boolean) =>
       (nextChecked?: boolean) => {
         const resolvedChecked =
           typeof nextChecked === 'boolean' ? nextChecked : !currentChecked;
 
-        setInternalValues((prev) => ({
-          ...prev,
-          [item.id]: resolvedChecked,
-        }));
         onItemChange?.(item.id, resolvedChecked);
       },
     [onItemChange]
   );
 
-  const handleMoreTrigger = useCallback(
-    (item: AgreeSubItemData) => () => {
-      onMoreClick?.(item);
-    },
-    [onMoreClick]
-  );
+  if (text) {
+    return <p className={style.p}>{text}</p>;
+  }
 
   return (
     <>
-      {text ? (
-        <p className={style.p}>{text}</p>
-      ) : (
-        items.map((item) => {
-          const isChecked =
-            values?.[item.id] !== undefined
-              ? Boolean(values[item.id])
-              : internalValues[item.id] !== undefined
-                ? Boolean(internalValues[item.id])
-                : Boolean(item.checked);
+      {items.map((item) => {
+        const isChecked =
+          values?.[item.id] !== undefined
+            ? Boolean(values[item.id])
+            : Boolean(item.checked);
 
-          return (
-            <UiCheckbox
-              key={item.id}
-              id={item.id}
-              checked={isChecked}
-              onChange={handleToggleItem(item, isChecked)}
-              label={item.label}
-              className='checkbox -sm'
-              more={more}
-              onMoreClick={
-                handleMoreTrigger ? () => handleMoreTrigger(item) : undefined
-              }
-            />
-          );
-        })
-      )}
+        return (
+          <UiCheckbox
+            key={item.id}
+            id={item.id}
+            checked={isChecked}
+            onChange={handleToggleItem(item, isChecked)}
+            label={item.label}
+            className='checkbox -sm'
+            more={more}
+            onMoreClick={onMoreClick ? () => onMoreClick(item) : undefined}
+          />
+        );
+      })}
     </>
   );
 };

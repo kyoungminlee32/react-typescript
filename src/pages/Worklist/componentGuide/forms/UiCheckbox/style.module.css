@@ -247,12 +247,10 @@ body,
 .more::after {
   content: '';
   position: absolute;
+  top: 50%;
+  right: 0;
   width: 1.2rem;
   height: 0.7rem;
   background: var(--ico-more) no-repeat 0 / cover;
-}
-.more::after {
-  top: 50%;
-  right: 0;
   transform: translateY(-50%) rotate(-90deg);
 }
