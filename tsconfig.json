@@ -16,7 +16,12 @@
     "noEmit": true,
     "jsx": "react-jsx",
     /* 💡 이 설정을 추가하면 .css 같은 임의의 확장자 import 에러가 사라집니다 */
-    "allowArbitraryExtensions": true
+    "allowArbitraryExtensions": true,
+    // 💡 이 설정을 추가하면 @/assets 같은 경로 alias import 에러가 사라집니다
+    "baseUrl": "src",
+    "paths": {
+      "@/assets/*": ["assets/*"]
+    }
   },
   "include": ["src"]
 }

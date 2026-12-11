@@ -1,0 +1,141 @@
+@charset "utf-8";
+
+/* ==========================================
+   1. 접기/펼치기 리스트 (Foldable DLS)
+   ========================================== */
+.dls {
+  border-bottom: 1px solid var(--line2);
+}
+.dls[data-role='fold'] {
+  position: relative;
+  padding-bottom: 3.6rem;
+}
+
+/* 하단 버튼/버튼그룹 여백 지정 */
+.dls > div .button:last-of-type,
+.dls > div .buttons:last-of-type {
+  margin-bottom: 2rem;
+}
+
+/* 더보기 버튼 */
+.dls > .more {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: absolute;
+  bottom: 1.5rem;
+  left: 50%;
+  height: 2rem;
+  border: none;
+  border-radius: 0.4rem;
+  background-color: transparent;
+  color: var(--font3);
+  font-size: 1.5rem;
+  transform: translateX(-50%);
+}
+.dls > .more::after {
+  content: '';
+  display: inline-block;
+  width: 2rem;
+  height: 1.2rem;
+  margin: 0 0.5rem;
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 22.27'%3E%3Cpath d='M40 1.5a1.48 1.48 0 01-.43 1.06L20.01 22.27.45 2.87A1.5 1.5 0 112.56.74l17.43 17.29L37.44.45a1.5 1.5 0 012.56 1z' fill='%23999'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
+  transition: transform 0.3s ease;
+}
+
+/* 더보기 화살표 회전 */
+.dls.-slideup > .more::after,
+.dls.-active > .more::after {
+  transform: rotateX(180deg);
+}
+
+/* ==========================================
+   2. 히든 패널 패널 애니메이션 (Hidden Panel)
+   ========================================== */
+.hiddenPanel {
+  overflow: hidden;
+  max-height: 0;
+  opacity: 0;
+  transform: translateY(-0.6rem);
+  transition:
+    max-height 0.3s ease,
+    opacity 0.22s ease,
+    transform 0.22s ease;
+}
+.hiddenPanel.-open {
+  max-height: 22rem;
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ==========================================
+   3. 접기/펼치기 상태별 기능 (Data Role Functions)
+   ========================================== */
+/* 기본 상태 (숨김) */
+[data-role='fold'] > [data-role='hidden'] {
+  display: none;
+}
+[data-role='fold'] .dl > [data-role='hidden'] {
+  display: none;
+}
+
+/* 활성화 상태 (보임) */
+[data-role='fold'].-active > [data-role='hidden'] {
+  display: block;
+}
+[data-role='fold'].-active .dl > [data-role='hidden'] {
+  display: flex;
+}
+
+/* 애니메이션 동작 중 상태 (슬라이드 업/다운 공통) */
+[data-role='fold'].-slidedown,
+[data-role='fold'].-slideup {
+  overflow: hidden;
+}
+[data-role='fold'].-slidedown > [data-role='hidden'],
+[data-role='fold'].-slideup > [data-role='hidden'] {
+  display: block;
+  overflow: hidden;
+}
+[data-role='fold'].-slidedown .dl > [data-role='hidden'],
+[data-role='fold'].-slideup .dl > [data-role='hidden'] {
+  display: flex;
+  overflow: hidden;
+}
+[data-role='fold'].-slidedown .more,
+[data-role='fold'].-slideup .more {
+  pointer-events: none;
+}
+
+/* 고정 헤더/영역 */
+[data-role='fix'].-active {
+  position: fixed;
+  left: 0;
+  z-index: 300;
+  width: 100%;
+}
+
+/* ==========================================
+   4. 버튼 (Button)
+   ========================================== */
+.button {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  min-height: 4.8rem;
+  padding: 1.3rem;
+  border: 1px solid var(--border-button);
+  border-radius: 1.2rem;
+  background-color: transparent;
+  color: var(--color-button);
+  font-size: 1.6rem;
+  line-height: 1.2;
+  text-align: center;
+  word-break: break-word;
+  user-select: none;
+  transition: color 0.6s;
+}

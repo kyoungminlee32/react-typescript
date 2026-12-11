@@ -1,0 +1,105 @@
+@charset "utf-8";
+
+/* ==========================================
+   1. 정의형 리스트 (Definition List)
+   ========================================== */
+.data-list {
+  padding: 2rem var(--indent);
+}
+.data-list li > .group {
+  display: flex;
+  flex-wrap: wrap;
+  width: 100%;
+}
+
+.data-list li .option {
+  display: flex;
+  align-items: center;
+  flex: 0 0 auto;
+}
+
+.data-list li .dl {
+  flex: 1;
+  min-width: 0;
+}
+
+.dl > div {
+  display: flex;
+  flex-wrap: wrap;
+}
+.dl dt,
+.dl dd {
+  font-size: 1.4rem;
+  word-break: break-word;
+}
+.dl dt {
+  width: 37%;
+  padding: 0.7rem 0 0.7rem var(--indent);
+  color: var(--font3);
+  font-weight: normal;
+  text-align: left;
+}
+.dl dd {
+  flex: 1;
+  width: 63%;
+  padding: 0.7rem var(--indent) 0.7rem 0.8rem;
+  color: var(--font1);
+  text-align: right;
+}
+
+/* DL 변형 스타일 */
+.-box {
+  padding: 2rem;
+  border-radius: 0.4rem;
+  background-color: var(--G09);
+}
+.-lined {
+  padding: 2rem 0;
+  border-top: 1px solid var(--line2);
+  border-bottom: 1px solid var(--line2);
+}
+.-thin {
+  padding: 1.4rem 0;
+}
+
+/* DL 불렛 스타일 */
+.-bullet dt {
+  position: relative;
+  padding-left: 1rem;
+}
+.-bullet dt::before {
+  content: '';
+  position: absolute;
+  top: 1.5rem;
+  left: 0;
+  width: 0.3rem;
+  height: 0.3rem;
+  background-color: var(--font3);
+}
+.-bullet dd {
+  color: var(--font3);
+}
+.-roudbox {
+  padding: 2rem 1.8rem;
+  border-radius: 1.6rem;
+  background-color: var(--G09);
+}
+.-roudbox dt,
+.-roudbox dd {
+  font-size: 1.4rem;
+}
+.-roudbox.-sm {
+  padding: 1.1rem 1.6rem;
+}
+.-roudbox.-xs {
+  padding: 0.6rem 1.6rem;
+  border-radius: 1.8rem;
+}
+.-linebox {
+  padding: 2rem;
+  border: 1px solid var(--line2);
+  border-radius: 1.2rem;
+}
+.-linebox + .-linebox {
+  margin-top: 2rem;
+}

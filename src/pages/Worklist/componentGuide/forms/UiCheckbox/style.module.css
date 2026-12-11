@@ -1,0 +1,258 @@
+@charset "utf-8";
+
+/* ==========================================================
+  1. 컴포넌트 전용 CSS 커스텀 변수 (Checkbox)
+========================================================== */
+body,
+:root {
+  --bg-checkbox: var(--G10);
+  --bg-checkbox-checked: var(--point);
+  --bg-checkbox-disabled: var(--G09);
+  --bg-checkbox-checked-disabled: var(--G07);
+
+  --border-checkbox: var(--G06);
+  --border-checkbox-checked: var(--point);
+  --border-checkbox-disabled: var(--G06);
+  --border-checkbox-checked-disabled: var(--G07);
+
+  --color-checkbox: var(--F01);
+  --color-checkbox-checked: var(--F01);
+  --color-checkbox-disabled: var(--F04);
+  --color-checkbox-checked-disabled: var(--F04);
+
+  --bg-checkbox-mono: var(--G03);
+  --border-checkbox-mono: var(--G03);
+}
+:global(body.dark-mode) {
+  /* checkbox */
+  --bg-checkbox: var(--G10);
+  --bg-checkbox-checked: var(--point);
+  --border-checkbox: var(--G06);
+  --border-checkbox-checked: var(--point);
+  --color-checkbox: var(--F01);
+  --color-checkbox-checked: var(--F01);
+  --bg-checkbox-mono: var(--G03);
+  --border-checkbox-mono: var(--G03);
+}
+
+/* ==========================================================
+  2. 기본 체크박스 레이아웃 및 스타일 (.checkbox)
+========================================================== */
+/* 체크박스 */
+.checkbox {
+  display: flex;
+  align-items: center;
+  position: relative;
+  height: 2.8rem;
+  margin-right: auto;
+}
+.checkbox input {
+  -webkit-appearance: none;
+  appearance: none;
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background-color: rgba(0, 0, 0, 0);
+  width: 2.8rem;
+  height: 2.8rem;
+}
+.checkbox label {
+  min-height: 2.8rem;
+  padding-left: 3.8rem;
+  color: var(--color-checkbox);
+  font-size: 1.6rem;
+  line-height: 1.7;
+  word-break: break-all;
+  cursor: pointer;
+}
+.checkbox label::before,
+.checkbox label::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 0;
+  -webkit-transform: translateY(-50%);
+  transform: translateY(-50%);
+  width: 2.8rem;
+  height: 2.8rem;
+}
+.checkbox label::before {
+  border: 1px solid var(--border-checkbox);
+  border-radius: 1rem;
+}
+.checkbox label::after {
+  background: var(--check-default) no-repeat 0.2rem / 2.4rem;
+  line-height: 1.75;
+  font-size: 1.7rem;
+}
+.checkbox.-sm + .checkbox.-sm {
+  margin-top: 1.2rem !important;
+}
+
+:global(.checkboxes) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+}
+
+:global(.checkboxes) .checkbox.-sm + .checkbox.-sm {
+  margin-top: 0 !important;
+}
+
+/* ==========================================================
+  3. 상태별 스타일 (Checked, Disabled, Mono)
+========================================================== */
+/* Checked 상태 */
+.checkbox input:checked ~ label {
+  color: var(--color-checkbox);
+}
+.checkbox input:checked ~ label::before {
+  border-color: var(--border-checkbox-checked);
+  background-color: var(--bg-checkbox-checked);
+}
+.checkbox input:checked ~ label::after {
+  background-image: var(--check-checked);
+}
+.checkbox input:checked:focus ~ label::after {
+  -webkit-animation: checkbox 0.8s cubic-bezier(0.5, 0, 0, 1);
+  animation: checkbox 0.8s cubic-bezier(0.5, 0, 0, 1);
+}
+.checkbox.-sm > input:checked ~ label::after {
+  background-image: var(--check-checked);
+  background-position: 0;
+}
+
+/* Disabled 상태 */
+.checkbox input[disabled] ~ label {
+  color: var(--color-checkbox-disabled);
+  color: var(--F06);
+}
+.checkbox input[disabled] ~ label::before {
+  border-color: var(--border-checkbox-checked-disabled);
+  background-color: var(--bg-checkbox-checked-disabled);
+}
+.checkbox input[disabled]:checked ~ label {
+  color: var(--font1);
+}
+.checkbox input[disabled]:checked ~ label::before {
+  border-color: var(--border-checkbox-checked-disabled);
+  background-color: var(--bg-checkbox-checked-disabled);
+}
+.checkbox input[disabled]:checked ~ label::after {
+  background-image: var(--check-disabled-checked);
+}
+.checkbox.-sm > input[disabled]:checked ~ label::after {
+  background-image: var(--check-disabled-checke);
+}
+/* ==========================================================
+  4. 소형 체크박스 변형 (.-sm)
+========================================================== */
+.checkbox.-sm > label {
+  min-height: 2.4rem;
+  padding: 0 0 0 3.3rem;
+  font-size: 1.4rem;
+  line-height: 1.9;
+}
+.checkbox.-sm > label::before,
+.checkbox.-sm > label::after {
+  width: 2.4rem;
+  height: 2.4rem;
+}
+.checkbox.-sm > label::after {
+  background-position: 0;
+}
+.checkbox.-sm input,
+.checkbox.-sm label::before,
+.checkbox.-sm label::after {
+  border-radius: 0.8rem;
+}
+
+/* ==========================================================
+  5. 다크모드
+========================================================== */
+.dark-mode .checkbox input ~ label::after {
+  background-image: var(--check-default);
+}
+.dark-mode .checkbox input[disabled]:checked ~ label::after {
+  background-image: var(--check-disabled-checked);
+}
+.dark-mode .more::after {
+  background: var(--ico-more) no-repeat 0 / cover;
+}
+
+/* ==========================================================
+  6. 아이콘 및 이미지 경로 변수 (라이트 / 다크모드)
+========================================================== */
+:root {
+  --check-default: url(@/assets/imgs/ico/common/ico-checkbox.svg);
+  --check-disabled-checked: url(@/assets/imgs/ico/common/ico-checkbox-disabled-checked.png);
+  --check-checked: url(@/assets/imgs/ico/common/ico-checkbox-checked.png);
+  --ico-more: url(@/assets/imgs/ico/common/ico-v12-B.png);
+}
+
+:global(body.dark-mode) {
+  --check-default: url(@/assets/imgs/ico/common/dark-mode/ico-checkbox.png);
+  --check-disabled-checked: url(@/assets/imgs/ico/common/dark-mode/ico-checkbox-checked.png);
+  --ico-more: url(@/assets/imgs/ico/common/dark-mode/ico-v12-B.png);
+}
+
+/* ==========================================================
+  7. 애니메이션 정의 (Keyframes)
+========================================================== */
+@-webkit-keyframes checkbox {
+  0% {
+    width: 0;
+  }
+  25% {
+    width: 1.3rem;
+  }
+  50% {
+    width: 1.8rem;
+  }
+  75% {
+    width: 2.3rem;
+  }
+  100% {
+    width: 2.8rem;
+  }
+}
+
+@keyframes checkbox {
+  0% {
+    width: 0;
+  }
+  25% {
+    width: 1.3rem;
+  }
+  50% {
+    width: 1.8rem;
+  }
+  75% {
+    width: 2.3rem;
+  }
+  100% {
+    width: 2.8rem;
+  }
+}
+/* ==========================================================
+  8. 더보기
+========================================================== */
+.more {
+  position: relative;
+  width: 2.4rem;
+  height: 1.6rem;
+  margin-left: auto;
+  background: none;
+}
+.more::after {
+  content: '';
+  position: absolute;
+  width: 1.2rem;
+  height: 0.7rem;
+  background: var(--ico-more) no-repeat 0 / cover;
+}
+.more::after {
+  top: 50%;
+  right: 0;
+  transform: translateY(-50%) rotate(-90deg);
+}

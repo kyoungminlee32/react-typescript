@@ -1,0 +1,346 @@
+@charset "utf-8";
+
+/* ==========================================
+   1. 웹 폰트 (FONT-FACE)
+   ========================================== */
+@font-face {
+  font-family: 'Pretendard';
+  font-style: normal;
+  font-weight: 400;
+  src: url('@/assets/fonts/Pretendard-Regular.otf?ver=1.0.0') format('opentype');
+}
+@font-face {
+  font-family: 'Pretendard';
+  font-style: normal;
+  font-weight: 500;
+  src: url('@/assets/fonts/Pretendard-Medium.otf?ver=1.0.0') format('opentype');
+}
+@font-face {
+  font-family: 'Pretendard';
+  font-style: normal;
+  font-weight: 600;
+  src: url('@/assets/fonts/Pretendard-SemiBold.otf?ver=1.0.0')
+    format('opentype');
+}
+@font-face {
+  font-family: 'Pass';
+  font-style: normal;
+  src: url('@/assets/fonts/password.ttf?ver=1.0.0') format('truetype');
+}
+
+/* ==========================================
+   2. 전역 스타일 & 스크롤 제어
+   ========================================== */
+html {
+  font-size: 62.5%; /* 1rem = 10px */
+  -webkit-overflow-scrolling: auto;
+}
+
+html,
+body {
+  overscroll-behavior-y: none !important;
+}
+
+body {
+  --in: 2.4rem;
+  --out: calc(var(--in) * -1);
+  --indent: 0.4rem;
+  --outdent: calc(var(--indent) * -1);
+  --word:
+    'Pretendard', 'DroidSans', 'Apple SD Gothic Neo', 'AppleGothic', sans-serif;
+
+  background-color: var(--bg-root);
+  color: var(--color-root);
+  font-size: 1.6rem;
+  line-height: 1.5;
+  font-family: var(--word);
+  letter-spacing: -0.025em;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  -webkit-text-size-adjust: none;
+}
+
+.main-body {
+  background-color: #f7f7f7;
+}
+
+body.dark-mode .main-body {
+  background-color: #303030;
+}
+
+body.lock {
+  overflow: hidden;
+  position: fixed;
+  width: 100%;
+  height: 100vh;
+}
+
+/* ==========================================
+   3. 레이아웃 & 공통 컴포넌트
+   ========================================== */
+.img {
+  width: 100%;
+}
+
+.case-wrap {
+  margin-top: 3.2rem;
+}
+.case-wrap.-xl {
+  margin-top: 4rem;
+}
+.case-wrap.-sm {
+  margin-top: 3.2rem;
+}
+.case-wrap.-xs {
+  margin-top: 2.4rem;
+}
+.case-wrap.-xxs {
+  margin-top: 1.2rem;
+}
+
+.-continue .p {
+  margin-bottom: 0;
+  color: var(--font1);
+  font-size: 1.6rem;
+}
+.-continue .message {
+  color: var(--font2);
+  font-size: 1.4rem;
+}
+.-continue .ol.-step.-icon.-horizontal {
+  margin-top: 2rem;
+}
+
+/* ==========================================
+   4. 반응형 폰트 사이즈
+   ========================================== */
+@media (max-width: 346px) {
+  html {
+    font-size: 60%;
+  }
+}
+@media (max-width: 321px) {
+  html {
+    font-size: 55%;
+  }
+}
+@media (max-width: 281px) {
+  html {
+    font-size: 48%;
+  }
+}
+
+/* ==========================================
+   5. 유틸리티 클래스 (Display & Text)
+   ========================================== */
+.ml-auto {
+  margin-left: auto !important;
+}
+.dp-block {
+  display: block !important;
+}
+.dp-none {
+  display: none !important;
+}
+.dp-inblock {
+  display: inline-block !important;
+}
+
+.left {
+  text-align: left !important;
+}
+.center {
+  text-align: center !important;
+}
+.right {
+  text-align: right !important;
+}
+.justify-start {
+  justify-content: start !important;
+}
+.justify-center {
+  justify-content: center !important;
+}
+.justify-end {
+  justify-content: end !important;
+}
+.normal {
+  font-weight: normal !important;
+}
+.bold {
+  font-weight: bold !important;
+}
+.number {
+  font-weight: 500;
+}
+.underline {
+  text-decoration: underline !important;
+}
+.line-height-0 {
+  line-height: 0;
+}
+
+.ellipsis {
+  overflow: hidden !important;
+  white-space: nowrap !important;
+  text-overflow: ellipsis !important;
+}
+
+.space-between {
+  justify-content: space-between !important;
+}
+.align-middle {
+  align-items: center !important;
+}
+
+.b-none {
+  border: none !important;
+}
+.bt-none {
+  border-top: none !important;
+}
+.br-none {
+  border-right: none !important;
+}
+.bb-none {
+  border-bottom: none !important;
+}
+.bl-none {
+  border-left: none !important;
+}
+.bx-none {
+  border-right: none !important;
+  border-left: none !important;
+}
+.by-none {
+  border-top: none !important;
+  border-bottom: none !important;
+}
+
+.blue {
+  color: var(--blue) !important;
+}
+.red {
+  color: var(--red) !important;
+}
+.red2 {
+  color: var(--FR3) !important;
+}
+.point {
+  color: var(--P15) !important;
+}
+
+.fc-1 {
+  color: var(--font1) !important;
+}
+.fc-2 {
+  color: var(--font2) !important;
+}
+.fc-3 {
+  color: var(--font3) !important;
+}
+.fc-4 {
+  color: var(--font4) !important;
+}
+.fc-5 {
+  color: var(--font5) !important;
+}
+
+.bg-1 {
+  background-color: var(--bg1) !important;
+}
+.dimmed1 {
+  background-color: var(--dimmed1) !important;
+}
+.dimmed2 {
+  background-color: var(--dimmed2) !important;
+}
+.dimmed3 {
+  background-color: var(--dimmed3) !important;
+}
+
+.clicked {
+  pointer-events: none !important;
+}
+
+/* 접근성 유틸리티 */
+.hide {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* 상태 컬러 클래스 */
+.-success {
+  color: var(--point) !important;
+}
+
+.-error,
+.-error label {
+  color: var(--red) !important;
+}
+
+.mt-0 {
+  margin-top: 0 !important;
+}
+
+.mt-10 {
+  margin-top: 1rem !important;
+}
+
+.mt-16 {
+  margin-top: 1.6rem !important;
+}
+
+.mt-20 {
+  margin-top: 2rem !important;
+}
+
+.mt-30 {
+  margin-top: 3rem !important;
+}
+
+.mt-40 {
+  margin-top: 4rem !important;
+}
+
+.mt-50 {
+  margin-top: 5rem !important;
+}
+
+.mt-60 {
+  margin-top: 6rem !important;
+}
+.mb-0 {
+  margin-bottom: 0 !important;
+}
+
+.mb-10 {
+  margin-bottom: 1rem !important;
+}
+
+.mb-20 {
+  margin-bottom: 2rem !important;
+}
+
+.mb-30 {
+  margin-bottom: 3rem !important;
+}
+
+.mb-40 {
+  margin-bottom: 4rem !important;
+}
+
+.mb-50 {
+  margin-bottom: 5rem !important;
+}
+
+.mb-60 {
+  margin-bottom: 6rem !important;
+}

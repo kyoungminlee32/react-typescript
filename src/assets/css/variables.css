@@ -1,0 +1,307 @@
+@charset "utf-8";
+
+/*
+    COLOR PALETTE
+
+    --G : Common Gray --B : Background      --FR : Function Red
+    --F : Font        --P : Primary,sub     --FB : Function Blue
+    --BG : Blue Gray  --S : sub color
+
+    상품용 COLOR PALETTE
+
+    --PD1 : 저축      --PD2 : 대출      --PD3 : 펀드/투자      --PD4 : 외환       --PD5 : 보험      --PD6 : 퇴직연금
+*/
+
+body,
+:root {
+  /* 가이드 */
+  --D1: #f5f5f5;
+  --D2: #fff;
+
+  --M1: #fff;
+  --M2: #e6e6e6;
+  --M3: #ddd;
+  --M4: #bbb;
+  --M5: #999;
+  --M6: #767676;
+  --M7: #333;
+  --M8: #222;
+  --M9: #111;
+
+  /* gray scale */
+  --G01: #111111;
+  --G02: #333333;
+  --G03: #555555;
+  --G04: #999999;
+  --G05: #b3b3b3;
+  --G06: #d3d3d3;
+  --G07: #e6e6e6;
+  --G08: #e1e1e1;
+  --G09: #f6f6f6;
+  --G10: #ffffff;
+
+  /* font scale */
+  --F01: #121212;
+  --F02: #343434;
+  --F03: #666666;
+  --F04: #909090;
+  --F05: #a6a6a6;
+  --F06: #bfbfbf;
+  --F07: #505050;
+  --F08: #e6e6e6;
+  --F09: #f2f2f2;
+  --F10: #ffffff;
+
+  /* function colors */
+  --FR1: #400000;
+  --FR2: #800000;
+  --FR3: #ec0c0c;
+  --FR4: #ff6666;
+  --FR5: #ffb2b2;
+
+  --FB1: #002259;
+  --FB2: #003b99;
+  --FB3: #2c6dd4;
+  --FB4: #66a1ff;
+  --FB5: #b2d0ff;
+
+  /* emphasis */
+  --E01: #331f00;
+  --E02: #664400;
+  --E03: #997300;
+  --E04: #d9ae02;
+  --E05: #ffd103;
+  --E06: #ffe600;
+  --E07: #ffec40;
+  --E08: #fff27f;
+  --E09: #fff9bf;
+  --E10: #fffce5;
+
+  /* background - base */
+  --B01: #5fa376;
+  --B02: #c27e9f;
+  --B03: #9871c7;
+  --B04: #416c94;
+  --B05: #5c9cb8;
+  --B06: #52a39c;
+  --B07: #c26391;
+  --B08: #7d76c2;
+  --B09: #7a7a7a;
+  --B10: #90959e;
+
+  /* background - light */
+  --B11: #f2faf5;
+  --B12: #faf5f7;
+  --B13: #f6f2fa;
+  --B14: #edf4fa;
+  --B15: #edf6fa;
+  --B16: #e8faf8;
+  --B17: #faf0f5;
+  --B18: #f1f0fa;
+  --B19: #f7f7f7;
+  --B20: #f0f4fa;
+
+  /* background - softer */
+  --B21: #d3f2dd;
+  --B22: #f2d3e2;
+  --B23: #e1d3f2;
+  --B24: #d3e4f2;
+  --B25: #d3e9f2;
+  --B26: #d3f2f0;
+  --B27: #f7d7e7;
+  --B28: #d5d3f2;
+  --B29: #f2f2f2;
+  --B30: #e1e7f2;
+
+  /* background - dark */
+  --B31: #173321;
+  --B32: #3d1629;
+  --B33: #34204d;
+  --B34: #1b344d;
+  --B35: #164559;
+  --B36: #13403c;
+  --B37: #4d1b33;
+  --B38: #211e4a;
+  --B39: #333333;
+  --B40: #383b40;
+
+  /* primary palette */
+  --P11: #062512;
+  --P21: #38001b;
+  --P31: #200443;
+  --P41: #011b33;
+  --P51: #012d40;
+  --P61: #002925;
+  --P71: #2e0016;
+  --P81: #090536;
+  --P12: #093f1f;
+  --P22: #5a0d32;
+  --P32: #3d0e77;
+  --P42: #01284d;
+  --P52: #023e58;
+  --P62: #003a35;
+  --P72: #4e0026;
+  --P82: #130d54;
+  --P13: #0d572b;
+  --P23: #92265a;
+  --P33: #4f1696;
+  --P43: #013566;
+  --P53: #095778;
+  --P63: #005952;
+  --P73: #88124b;
+  --P83: #221a73;
+  --P14: #12743a;
+  --P24: #af4f7d;
+  --P34: #6b29be;
+  --P44: #014280;
+  --P54: #187aa4;
+  --P64: #088076;
+  --P74: #b2266a;
+  --P84: #302793;
+  --P15: #00ac47;
+  --P25: #d870a3;
+  --P35: #8b41e7;
+  --P45: #015aac;
+  --P55: #2b9ac9;
+  --P65: #12a396;
+  --P75: #d4478c;
+  --P85: #4338b8;
+  --P16: #34cf74;
+  --P26: #e794bd;
+  --P36: #9f62eb;
+  --P46: #287dca;
+  --P56: #57b6de;
+  --P66: #3dc0b4;
+  --P76: #e269a4;
+  --P86: #6d63d3;
+  --P17: #6be99f;
+  --P27: #eeb7d2;
+  --P37: #b78bee;
+  --P47: #6eabe5;
+  --P57: #7dcaea;
+  --P67: #6dd8ce;
+  --P77: #ed8cbc;
+  --P87: #8d85e5;
+  --P18: #a6f4c6;
+  --P28: #f7cce1;
+  --P38: #d1b3f6;
+  --P48: #9dcffd;
+  --P58: #a8dcf2;
+  --P68: #99e9e2;
+  --P78: #fab5d7;
+  --P88: #b9b3f6;
+  --P19: #cdfbe0;
+  --P29: #f7deea;
+  --P39: #ebdaff;
+  --P49: #cae6ff;
+  --P59: #d1f1ff;
+  --P69: #c6fffa;
+  --P79: #ffd6ea;
+  --P89: #d4d0ff;
+  --P20: #e2ffee;
+  --P30: #ffeff7;
+  --P40: #f4ebff;
+  --P50: #e8f4ff;
+  --P60: #e8f8ff;
+  --P70: #dbfffc;
+  --P80: #ffedf6;
+  --P90: #e9e7ff;
+
+  --placeholder-color: #929292;
+
+  --point-light: var(--P16);
+  --point: var(--P15);
+  --point-dark: var(--P14);
+  --font1: var(--F01);
+  --font2: var(--F02);
+  --font3: var(--F03);
+  --font4: var(--F04);
+  --font5: var(--F06);
+  --font6: var(--F07);
+  --font-allblack: var(--F01);
+  --emphasis: var(--P15);
+  --red: var(--FR3);
+  --blue: var(--FB3);
+  --line1: var(--G07);
+  --line2: var(--G08);
+  --bg1: var(--G09);
+  --bg-allwhite: var(--G10);
+  --dimmed1: rgba(255, 255, 255, 0);
+  --dimmed2: rgba(0, 0, 0, 0.3);
+  --dimmed3: rgba(0, 0, 0, 0.7);
+  --shadow: 0 0.5rem 1rem 0 rgba(0, 0, 0, 0.05);
+  /* root */
+  --color-root: var(--F01);
+  --bg-root: var(--G10);
+  --bg-highlight: var(--P19);
+}
+
+#colour1 {
+  --active-color: var(--P16);
+  --point: var(--P15);
+  --point-dark: var(--P16);
+  --bg-highlight: var(--P19);
+}
+
+#colour2 {
+  --active-color: var(--P26);
+  --point: var(--P25);
+  --point-dark: var(--P26);
+  --bg-highlight: var(--P29);
+}
+
+#colour3 {
+  --active-color: var(--P36);
+  --point: var(--P35);
+  --point-dark: var(--P36);
+  --bg-highlight: var(--P39);
+}
+
+#colour4 {
+  --active-color: var(--P46);
+  --point: var(--P45);
+  --point-dark: var(--P46);
+  --bg-highlight: var(--P49);
+}
+
+#colour5 {
+  --active-color: var(--P56);
+  --point: var(--P55);
+  --point-dark: var(--P56);
+  --bg-highlight: var(--P59);
+}
+
+#colour6 {
+  --active-color: var(--P66);
+  --point: var(--P65);
+  --point-dark: var(--P66);
+  --bg-highlight: var(--P69);
+}
+
+#colour7 {
+  --active-color: var(--P76);
+  --point: var(--P75);
+  --point-dark: var(--P76);
+  --bg-highlight: var(--P79);
+}
+
+#colour8 {
+  --active-color: var(--P86);
+  --point: var(--P85);
+  --point-dark: var(--P86);
+  --bg-highlight: var(--P89);
+}
+
+/* 동일한 값(P#6)을 참조하는 4개의 변수를 공통 속성으로 매핑 */
+[id^='colour'] {
+  --border-button-primary: var(--point);
+  --border-button-primary-active: var(--active-color);
+  --bg-button-primary: var(--point);
+  --bg-button-primary-active: var(--active-color);
+
+  --border-button-secondary: var(--point);
+  --border-button-secondary-active: var(--active-color);
+
+  --color-button-secondary: var(--point);
+  --color-button-secondary-active: var(--active-color);
+}

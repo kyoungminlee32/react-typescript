@@ -1,0 +1,84 @@
+@charset "utf-8";
+
+.sticker {
+  margin-top: auto;
+  padding: 1rem var(--in) 13rem;
+}
+
+.sticker .notice {
+  border-top: 0.8rem solid var(--G09);
+}
+
+.notice {
+  position: relative;
+  margin-right: var(--out);
+  margin-left: var(--out);
+}
+
+.notice:not(:first-child) {
+  margin-top: 4rem;
+}
+
+.notice .title {
+  display: flex;
+  align-items: center;
+  position: relative;
+  width: 100%;
+  min-height: 5.6rem;
+  padding: 0 4.8rem;
+  border: 0;
+  color: var(--font1);
+  background: url(@/assets/imgs/ico/common/ico-notice.png) no-repeat 2.4rem
+    1.9rem / 1.8rem;
+  background-color: var(--G10) !important;
+  font-size: 1.6rem;
+  text-align: left;
+  cursor: pointer;
+}
+
+.notice .title::before {
+  content: '';
+  position: absolute;
+  top: 2.4rem;
+  right: 2.4rem;
+  width: 1.5rem;
+  height: 0.9rem;
+  background: url(@/assets/imgs/ico/common/ico-v13-B.png) no-repeat 100% 50% /
+    1.2rem 0.7rem;
+  transition: transform 0.3s ease;
+}
+
+.notice.-active .title::before {
+  transform: rotate(180deg);
+}
+
+:global(.dark-mode) .notice .title {
+  background-image: url(@/assets/imgs/ico/common/dark-mode/ico-notice.png);
+}
+
+:global(.dark-mode) .notice .title::before {
+  background-image: url(@/assets/imgs/ico/common/dark-mode/ico-v15-HB.png);
+}
+
+.notice > .panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  padding: 0 var(--in);
+  transition:
+    grid-template-rows 0.3s ease-out,
+    padding-top 0.3s ease-out;
+}
+
+.notice > .panel > .panelInner {
+  overflow: hidden;
+  min-height: 0;
+}
+
+.notice.-active > .panel {
+  grid-template-rows: 1fr;
+  padding-top: 0.8rem;
+}
+
+:global(.page):not(:has(:global(.buttons))) .sticker {
+  padding: 1rem var(--in) 5rem;
+}

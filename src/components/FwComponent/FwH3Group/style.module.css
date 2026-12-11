@@ -1,0 +1,23 @@
+@charset "utf-8";
+
+/* ==========================================
+   단독 제목 (Heading)
+   ========================================== */
+.h3 {
+  margin: 4rem 0 1.4rem;
+  font-size: 2rem;
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+/* H3 그룹 */
+.h3-group {
+  margin: 6rem 0 3rem;
+}
+.h3-group .h3 {
+  margin: 0;
+}
+.h3-group .desc {
+  margin: 1.3rem 0;
+  color: var(--font2);
+}

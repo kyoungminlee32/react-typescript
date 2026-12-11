@@ -1,0 +1,48 @@
+import { useCallback, useState } from 'react';
+import { ThemeUtils } from '../../pages/Worklist/componentGuide/common/ThemeUtils';
+import { UiPopup } from '../../pages/Worklist/componentGuide/common/UiPopup';
+import { UiButton } from '../../pages/Worklist/componentGuide/common/UiButton';
+
+export const TermsAgreeAllGuide = () => {
+  // 가이드 페이지 진입 시 기본으로 열려 있도록 true로 설정(닫힌 상태로 시작하려면 false)
+  const [isOpen, setIsOpen] = useState(false);
+
+  const handleOpen = useCallback(() => {
+    setIsOpen(true);
+  }, []);
+
+  const handleClose = useCallback(() => {
+    setIsOpen(false);
+  }, []);
+
+  const handleConfirm = useCallback(() => {
+    // 확인 버튼 클릭 시 처리할 로직이 있다면 여기에 추가
+    setIsOpen(false);
+  }, []);
+
+  return (
+    <>
+      <div className='page'>
+        <UiButton
+          layout='inline'
+          size='small'
+          variant='outlined'
+          text='레이어 열기'
+          onClick={handleOpen}
+        />
+        <ThemeUtils />
+      </div>
+      {isOpen && (
+        <UiPopup
+          open={isOpen}
+          onClose={handleClose}
+          onConfirm={handleConfirm}
+          title='전체약관동의'
+          confirmText='확인 및 동의'
+        >
+          <p className='p left'>내용</p>
+        </UiPopup>
+      )}
+    </>
+  );
+};

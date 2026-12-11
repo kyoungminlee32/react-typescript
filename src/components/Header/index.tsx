@@ -103,7 +103,11 @@ const Header = () => {
       <Nav ref={scrollContainerRef}>
         {HEADER_MENU_ITEMS?.map((item) => (
           <MenuItem key={item.to}>
-            <MenuLink to={item.to} onClick={handleMenuClick}>
+            <MenuLink
+              to={item.to}
+              onClick={handleMenuClick}
+              target={item.target}
+            >
               {item.label}
             </MenuLink>
           </MenuItem>

@@ -5,6 +5,30 @@ import './index.css';
 import App from './App';
 import reportWebVitals from './reportWebVitals';
 
+import './assets/css/reset.css';
+import './assets/css/variables.css';
+import './assets/css/variablesDark.css';
+import './assets/css/base.css';
+
+import './assets/css/layout.css';
+
+// import './assets/css/swiper.css';
+
+// import './assets/css/title.css';
+// import './assets/css/ico.css';
+// import './assets/css/table.css';
+// import './assets/css/list.css';
+// import './assets/css/card.css';
+
+// import './assets/css/form.css';
+
+// import './assets/css/tabs.css';
+// import './assets/css/banner.css';
+
+// import './assets/css/popup.css';
+
+// import './assets/css/util.css';
+
 const root = ReactDOM.createRoot(
   document.getElementById('root') as HTMLElement
 );

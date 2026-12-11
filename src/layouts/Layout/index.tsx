@@ -1,3 +1,4 @@
+import { useLocation } from 'react-router-dom';
 import styled from '@emotion/styled';
 import Header from '../../components/Header';
 import Sidebar from '../../components/Sidebar';
@@ -33,18 +34,45 @@ interface Props {
 }
 
 const Layout = (props: Props) => {
+  const location = useLocation();
+  // 헤더,사이드바 없는 페이지 경로 설정
+  const hiddenPaths = [
+    '/Worklist',
+    '/Worklist_asis',
+    '/prototype/A-type/html/A-type',
+    '/prototype/A-type/html/A-type-2',
+    '/prototype/B-type/html/B-type',
+    '/pages/Worklist/GuideList',
+    '/pages/Nomade/Pages/Main',
+    '/prototype/sample/SubPageGuide',
+    '/prototype/sample/PopupGuide',
+    '/prototype/sample/LayerGuide',
+    '/prototype/sample/AlertGuide',
+    '/prototype/sample/CompletePageGuide',
+    '/prototype/sample/TermsAgreementGuide',
+    '/prototype/sample/AgreeGuide',
+    '/prototype/sample/TermsAgreeAllGuide',
+    '/prototype/sample/SelectionGuide',
+    '/prototype/sample/AlertListGuide',
+    '/prototype/sample/ShareGuide',
+    '/pages/Nomade/Pages/PageLayout',
+    '/pages/Nomade/Popup/FullPopup',
+  ];
+  const isHiddenPage = hiddenPaths.includes(location.pathname);
   return (
     <Container>
       {/* 헤더 */}
-      <Header />
+      {/* Worklist가 아닐 때만 헤더 표시 */}
+      {!isHiddenPage && <Header />}
       <Content>
         {/* 사이드바 */}
-        <Sidebar />
-        <Main>{props.children}</Main>
+        {/* Worklist가 아닐 때만 사이드바 표시 */}
+        {!isHiddenPage && <Sidebar />}
+        {isHiddenPage ? <>{props.children}</> : <Main>{props.children}</Main>}
         <Button label='탑버튼' />
       </Content>
       {/* 푸터 */}
-      <Footer />
+      {!isHiddenPage && <Footer />}
     </Container>
   );
 };

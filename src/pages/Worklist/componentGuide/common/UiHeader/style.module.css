@@ -1,0 +1,160 @@
+@charset "utf-8";
+
+/* ==========================================
+   1. CSS 변수 및 다크모드 대응 (Variables)
+   ========================================== */
+:root {
+  --ico-func-back: url(@/assets/imgs/ico/common/ico-func-back.png);
+  --ico-func-home: url(@/assets/imgs/ico/common/ico-func-home.svg);
+  --ico-func-menu: url(@/assets/imgs/ico/common/ico-func-menu.png);
+  --ico-func-close: url(@/assets/imgs/ico/common/ico-func-close.png);
+  --ico-func-search: url(@/assets/imgs/ico/common/ico-func-search.png);
+}
+
+:global(body.dark-mode) {
+  --ico-func-back: url(@/assets/imgs/ico/common/dark-mode/ico-func-back.png);
+  --ico-func-home: url(@/assets/imgs/ico/common/dark-mode/ico-func-home.svg);
+  --ico-func-menu: url(@/assets/imgs/ico/common/dark-mode/ico-func-menu.png);
+  --ico-func-close: url(@/assets/imgs/ico/common/dark-mode/ico-func-close.png);
+  --ico-func-search: url(@/assets/imgs/ico/common/dark-mode/ico-func-search.png);
+}
+
+/* ==========================================
+   2. 제목 스타일 (Heading)
+   ========================================== */
+.h1 {
+  margin-bottom: 0.9rem;
+  font-size: 2.6rem;
+  font-weight: bold;
+  line-height: 1.4;
+  letter-spacing: -0.08rem;
+}
+.h1-group {
+  margin-bottom: 5.6rem;
+}
+.h1-group .h1 {
+  margin: 0;
+}
+.h1-group .desc {
+  margin: 1.3rem 0;
+  color: var(--font2);
+  font-size: 1.5rem;
+}
+.left + .h1-group {
+  margin: 3.2rem 0 2.4rem;
+}
+.h1-group + .dls {
+  margin-top: 3.2rem;
+}
+
+/* ==========================================
+   3. 헤더 레이아웃 (Header Layout)
+   ========================================== */
+.inner {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  height: 5rem;
+  padding: 0.5rem var(--in);
+  background-color: var(--bg-root);
+}
+.title {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  max-width: calc(100% - 18rem);
+  color: var(--font1);
+  font-size: 1.6rem;
+  font-weight: bold;
+  line-height: 1.2;
+  text-align: left;
+  letter-spacing: -0.1rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transform: translate(-50%, -50%);
+}
+.title.-expand {
+  max-width: calc(100% - 11rem);
+}
+.title > a {
+  display: block;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ==========================================
+   4. 헤더 기능 및 아이콘 (Header Controls)
+   ========================================== */
+.funcs {
+  position: absolute;
+  top: 50%;
+  display: flex;
+  margin-top: -1.2rem;
+  transform: translate3d(0, 0, 0);
+}
+.funcs * {
+  transform: translate3d(0, 0, 0);
+}
+.funcs:first-child {
+  left: var(--in);
+}
+.funcs:last-child {
+  right: var(--in);
+}
+.func {
+  display: flex;
+  align-items: center;
+  height: 2.4rem;
+  border: none;
+  background-color: transparent;
+  color: var(--F02);
+  font-size: 1.4rem;
+  white-space: nowrap;
+}
+
+/* 아이콘 타입별 스펙 */
+.func.-back {
+  width: 1.2rem;
+  background: var(--ico-func-back) no-repeat 0 / cover;
+}
+.func.-home {
+  width: 2.4rem;
+  background: var(--ico-func-home) no-repeat 50% / 2.4rem 2.4rem;
+}
+.func.-menu {
+  width: 2rem;
+  background: var(--ico-func-menu) no-repeat 0 / cover;
+}
+.func.-close {
+  width: 2.4rem;
+  background: var(--ico-func-close) no-repeat 0 / cover;
+}
+.func.-search {
+  width: 2.4rem;
+  background: var(--ico-func-search) no-repeat 0 / cover;
+}
+.func.-download {
+  width: 2.4rem;
+  background: var(--ico-download) no-repeat 0 / cover;
+}
+
+/* 활성화 뱃지 */
+.func.-active {
+  position: relative;
+}
+.func.-active::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: -0.3rem;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background-color: #ff0000;
+}

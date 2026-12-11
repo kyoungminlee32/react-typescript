@@ -9,17 +9,20 @@ import Example1 from '../../pages/Example1';
 import BlogPosts from '../../pages/BlogPosts';
 import Photo from '../../pages/Photo';
 import { TodoListElement } from '../../pages/TodoLIst';
+import Worklist from '../../pages/Worklist';
+import Worklist_asis from '../../pages/Worklist/worklist_asis';
 export interface MenuItemType {
   to: string;
   label: string;
   element: React.ReactNode;
+  target?: string;
 }
 
 const COMMON_MENU_LIST: MenuItemType[] = [
   { to: '/', label: 'Home', element: <Hello name='flature' color='blue' /> },
   {
-    to: 'StateComponent1',
-    label: 'StateComponent1',
+    to: 'StateComponent11',
+    label: 'StateComponent1Label',
     element: <StateComponent1 />,
   },
   {
@@ -42,6 +45,18 @@ const COMMON_MENU_LIST: MenuItemType[] = [
   { to: 'BlogPost', label: 'BlogPost', element: <BlogPosts /> },
   { to: 'Photo', label: 'Photo', element: <Photo /> },
   { to: 'TodoLIst', label: 'TodoLIstLabel', element: <TodoListElement /> },
+  {
+    to: 'Worklist',
+    label: 'Worklist',
+    element: <Worklist />,
+    target: '_blank',
+  },
+  {
+    to: 'Worklist_asis',
+    label: 'Worklist Asis',
+    element: <Worklist_asis />,
+    target: '_blank',
+  },
 ];
 
 export const MENU_ITEMS: MenuItemType[] = [...COMMON_MENU_LIST];

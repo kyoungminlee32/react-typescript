@@ -1,0 +1,748 @@
+@charset "utf-8";
+
+/* ==========================================
+   10. 전체 페이지 틀 및 상단 헤더 영역 (Page & Header Layout)
+   ========================================== */
+.page {
+  height: 100vh;
+  width: 100%;
+  color: var(--font1);
+}
+.page .header {
+  display: flex;
+  height: 5rem;
+}
+/* ios 대응 */
+.page .header .funcs {
+  display: flex;
+  position: absolute;
+  top: 50%;
+  transform: translate3d(0, 0, 0);
+  margin-top: -1.2rem;
+}
+.page .header .funcs * {
+  transform: translate3d(0, 0, 0);
+}
+.page .header .funcs:first-child {
+  left: var(--in);
+}
+.page .header .funcs:last-child {
+  right: var(--in);
+}
+.page .header .func + .func {
+  margin-left: 1.2rem;
+}
+.page .header .func.hide {
+  display: none;
+}
+.page .container {
+  height: 100%;
+}
+.page.-no-header .container {
+  padding-top: 5rem;
+}
+.page .contents {
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  height: calc(100vh - 5rem);
+}
+.page .content {
+  padding: 2.4rem var(--in) 6rem;
+  position: relative;
+}
+.page .content:last-of-type {
+  padding-bottom: 6rem;
+}
+.page .content.-wide {
+  padding: 0 0 6rem;
+}
+.page .content.-full {
+  height: 100%;
+  padding: 0;
+}
+.page .content.-middle {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.page .sticker {
+  margin-top: auto;
+  padding: 0 var(--in) 5rem;
+}
+.page .fixer {
+  background-color: var(--bg-root);
+}
+.page .buffer {
+  flex: 0 0 auto;
+}
+
+.page .fixer .buttons:not(.-half) {
+  display: flex;
+  flex-wrap: nowrap;
+}
+.page .fixer .buttons:not(.-half) > .button:nth-child(1) {
+  flex-basis: calc(34% - 0.6rem);
+}
+.page .fixer .buttons:not(.-half) > .button:nth-child(2) {
+  flex-basis: calc(66% - 0.6rem);
+}
+.page .fixer .buttons:not(.-half) > .button:nth-child(1):nth-last-child(1) {
+  flex-basis: calc(100% - 0.6rem);
+}
+
+.page.-login,
+.popup.-login {
+  background-color: var(--point);
+}
+.page.-login .header .inner,
+.popup.-login .header .inner {
+  background-color: var(--point);
+}
+.page.-login .header .inner .login-logo,
+.popup.-login .header .inner .login-logo {
+  width: 12.5rem;
+}
+.page.-login .fixer {
+  padding-right: 0;
+  padding-left: 0;
+  background-color: var(--point);
+}
+.page .detail-view .title {
+  position: sticky;
+  top: 5rem;
+}
+
+.page .header {
+  display: block;
+  height: 5rem;
+}
+
+.page .header .inner {
+  display: flex;
+  align-items: center;
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 200;
+  width: 100%;
+  height: 5rem;
+  padding: 0.5rem var(--in);
+  background-color: var(--bg-root);
+}
+
+/* 기본 헤더 타이틀 중앙 정렬 */
+.page .header .title {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  max-width: calc(100% - 18rem);
+  color: var(--font1);
+  font-weight: bold;
+  font-size: 1.6rem;
+  line-height: 1.2;
+  text-align: left;
+  transform: translate(-50%, -50%);
+  letter-spacing: -0.1rem;
+}
+
+/* --- 헤더 기능 아이콘 버튼 공통 정의 --- */
+.page .header .funcs {
+  display: flex;
+  position: absolute;
+  top: 50%;
+  transform: translate3d(0, 0, 0);
+  margin-top: -1.2rem;
+}
+.page .header .funcs * {
+  transform: translate3d(0, 0, 0);
+}
+.page .header .funcs:first-child {
+  left: var(--in);
+}
+.page .header .funcs:last-child {
+  right: var(--in);
+}
+.page .header .func + .func {
+  margin-left: 1.2rem;
+}
+.page .header .func.hide {
+  display: none;
+}
+
+/* --- 서브메인 전용 헤더 타이틀 스위칭 기능 --- */
+.submain-body .header .title {
+  transition: opacity 0.1s ease;
+}
+
+.submain-body .header .sub-title {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  max-width: calc(100% - 18rem);
+  color: var(--font1);
+  font-weight: bold;
+  font-size: 1.6rem;
+  line-height: 1.2;
+  text-align: left;
+  transform: translate(-50%, -50%);
+  letter-spacing: -0.1rem;
+  opacity: 0;
+  transition: opacity 0.1s ease;
+}
+
+/* 스크롤 시 타이틀 교체 애니메이션 상태 제어 */
+.submain-body .header.-switch .title {
+  opacity: 0;
+}
+.submain-body .header.-switch .sub-title {
+  display: block;
+  opacity: 1;
+}
+
+.page.submain-body .content {
+  padding-top: 0;
+}
+
+/* 일반 독립형 아이콘 버튼 (캘린더, 필터 등) */
+.icon-button {
+  display: inline-flex;
+  width: 2.4rem;
+  height: 2.4rem;
+  background-color: transparent;
+}
+.icon-button + .icon-button {
+  margin-left: 1.5rem;
+}
+.icon-button.-calendar {
+  background: url(../imgs/ico/common/ico-calendar.png) no-repeat 0 / 2.4rem;
+}
+.icon-button.-search {
+  background: url(../imgs/ico/common/ico-search.png) no-repeat 0 / 2.4rem;
+}
+.icon-button.-filter {
+  background: url(../imgs/ico/common/ico-filter.png) no-repeat 0 / 2.4rem;
+}
+.icon-button.-select {
+  background: url(../imgs/ico/common/ico-select-arr.png) no-repeat 0 / 2.4rem;
+}
+
+.icon-button[disabled],
+.icon-button.-disabled {
+  opacity: 0.3;
+}
+
+/* ==========================================
+   15. 프로그레스바 및 레이아웃 패딩 조절 (Form Layout Helpers)
+   ========================================== */
+/* 프로그레스 탑 노출 시 하단 양식 요소의 상단 여백 제거 */
+.content .progress-top + .field {
+  margin-top: 0;
+}
+
+/* 레이아웃 종류별 상하단 패딩 세부 확보 */
+.page .content.progress-layout {
+  padding-top: 5rem;
+}
+
+.popup .content.sticker-layout,
+.page .content.sticker-layout {
+  padding-bottom: 4rem;
+}
+
+.layer .content.sticker-layout {
+  padding-bottom: 3.2rem;
+}
+
+/*
+   16. 스텝 노출 제어 및 타이틀 그룹 (Step Areas & Title Groups)
+   ========================================== */
+/* 스텝 단위 구역 노출/비노출 트랜지션 처리 */
+.show-wrap .step-area {
+  display: none;
+}
+
+.show-wrap .step-area.-show {
+  display: block !important;
+  animation: change 350ms ease-out backwards;
+}
+
+/* 섹션 타이틀 가로 배치 그룹 */
+.title-group {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.2rem;
+}
+
+.title-group .title {
+  color: var(--F01);
+  font-size: 1.5rem;
+  font-weight: 500;
+}
+
+.title-group + .title-group {
+  margin-top: 3.2rem;
+}
+
+.title-group .label,
+.title-group .h5 {
+  margin-bottom: 0;
+}
+
+.title-group .unit {
+  color: var(--F04);
+  font-size: 1.3rem;
+}
+
+/* fixer 있는 케이스 */
+.fixer[style*='block'] ~ .buffer,
+.fixer:not(.dp-none):not([style*='none']) ~ .buffer {
+  height: 98px !important;
+}
+
+/* 약관 */
+/* TYPOGRAPHY */
+/* H1 */
+.h1 {
+  margin-bottom: 0.9rem;
+  padding: 0;
+  color: var(--font1);
+  font-weight: bold;
+  font-size: 2.8rem;
+  line-height: 1.4;
+  word-break: break-word;
+}
+
+.h1:first-child {
+  margin-top: 0;
+}
+
+.h1:last-child {
+  margin-bottom: 0;
+}
+
+.hr + .h1 {
+  margin-top: 0;
+}
+
+.gap + .h1 {
+  margin-top: 0;
+}
+
+/* H2 */
+.h2 {
+  margin-bottom: 1.2rem;
+  padding: 0;
+  color: var(--font1);
+  font-weight: bold;
+  font-size: 2.2rem;
+  line-height: 1.3;
+  word-break: break-word;
+}
+
+.h2:first-child {
+  margin-top: 0;
+}
+
+.h2:last-child {
+  margin-bottom: 0;
+}
+
+.hr + .h2 {
+  margin-top: 0;
+}
+
+.gap + .h2 {
+  margin-top: 0;
+}
+
+.big-font .h2 {
+  font-size: 2.5rem;
+}
+
+/* H3 */
+.h3 {
+  margin: 6rem 0 1.4rem;
+  padding: 0;
+  color: var(--font1);
+  font-weight: bold;
+  font-size: 2rem;
+  line-height: 1.2;
+  word-break: break-word;
+}
+
+.h3:first-child {
+  margin-top: 0;
+}
+
+.h3:last-child {
+  margin-bottom: 0;
+}
+
+.hr + .h3 {
+  margin-top: 0;
+}
+
+.gap + .h3 {
+  margin-top: 0;
+}
+
+.big-font .h3 {
+  font-size: 2.1rem;
+}
+
+/* H4 */
+.h4 {
+  margin: 6rem 0 1.4rem;
+  padding: 0;
+  color: var(--font1);
+  font-weight: bold;
+  font-size: 1.7rem;
+  line-height: 1.2;
+  word-break: break-word;
+}
+
+.h4:first-child {
+  margin-top: 0;
+}
+
+.h4:last-child {
+  margin-bottom: 0;
+}
+
+.h2 + .h4,
+.h2-group + .h4 {
+  margin-top: 2.2rem;
+}
+
+.h3 + .h4,
+.h3-group + .h4 {
+  margin-top: 2.2rem;
+}
+
+.hr + .h4 {
+  margin-top: 0;
+}
+
+.gap + .h4 {
+  margin-top: 0;
+}
+
+.messages + .h4 {
+  margin-top: 0;
+}
+
+.big-font .h4 {
+  font-size: 1.8rem;
+}
+
+/* H5 */
+.h5 {
+  margin: 2.6rem 0 1.4rem;
+  padding: 0;
+  color: var(--font1);
+  font-weight: bold;
+  font-size: 1.6rem;
+  line-height: 1.2;
+  word-break: break-word;
+}
+
+.h5:first-child {
+  margin-top: 0;
+}
+
+.h5:last-child {
+  margin-bottom: 0;
+}
+
+.h4 + .h5,
+.h4-group + .h5 {
+  margin-top: 1.8rem;
+}
+
+.hr + .h5 {
+  margin-top: 0;
+}
+
+.gap + .h5 {
+  margin-top: 0;
+}
+
+.messages + .h5 {
+  margin-top: 0;
+}
+
+.big-font .h5 {
+  font-size: 1.7rem;
+}
+
+/* H6 */
+.h6 {
+  margin: 6rem 0 1.4rem;
+  padding: 0;
+  color: var(--font4);
+  font-weight: normal;
+  font-size: 1.4rem;
+  word-break: break-word;
+}
+
+.h6:first-child {
+  margin-top: 0;
+}
+
+.h6:last-child {
+  margin-bottom: 0;
+}
+
+.hr + .h6 {
+  margin-top: 0;
+}
+
+.gap + .h6 {
+  margin-top: 0;
+}
+
+.messages + .h6 {
+  margin-top: 0;
+}
+
+.big-font .h6 {
+  color: var(--font3);
+  font-size: 1.5rem;
+}
+/* 문단 */
+.p {
+  margin: 1.4rem 0;
+  padding: 0;
+  color: var(--font2);
+}
+
+.p:first-child {
+  margin-top: 0;
+}
+
+.p:last-child {
+  margin-bottom: 0;
+}
+/* 표 */
+.table {
+  margin: 1.1rem 0 0.6rem;
+  border-top: 1px solid var(--line2);
+  border-bottom: 1px solid var(--line2);
+}
+
+.table:first-child {
+  margin-top: 0;
+}
+
+.table:last-child {
+  margin-bottom: 0;
+}
+
+.table table {
+  table-layout: fixed;
+  border-collapse: collapse;
+  border-spacing: 0;
+  empty-cells: show;
+  width: 100%;
+}
+
+.table thead {
+  text-align: center;
+}
+
+.table thead th {
+  padding: 1.5rem 1rem;
+  border-bottom: 1px solid var(--line2);
+  background-color: var(--bg1);
+  color: var(--font3);
+  font-weight: normal;
+  line-height: 1.4;
+}
+
+.table thead th + th {
+  border-left: 1px solid var(--line2);
+}
+
+.table thead th[rowspan]:not(:last-child) {
+  border-right: 1px solid var(--line2);
+}
+
+.table tbody {
+  text-align: center;
+}
+
+.table tbody th {
+  padding: 1.4rem 1rem;
+  background-color: var(--bg1);
+  color: var(--font3);
+  font-weight: normal;
+  line-height: 1.4;
+}
+
+.table tbody td {
+  padding: 1.4rem 0.8rem;
+  color: var(--font1);
+  line-height: 1.4;
+}
+
+.table tbody tr + tr th {
+  border-top: 1px solid var(--line2);
+}
+
+.table tbody tr + tr td {
+  border-top: 1px solid var(--line2);
+}
+
+.table tbody th + th {
+  border-left: 1px solid var(--line2);
+}
+
+.table tbody th + td {
+  border-left: 1px solid var(--line2);
+}
+
+.table tbody td + td {
+  border-left: 1px solid var(--line2);
+}
+
+.table tbody th[rowspan] {
+  border-right: 1px solid var(--line2);
+}
+
+.table tbody td[rowspan]:not(:last-child) {
+  border-right: 1px solid var(--line2);
+}
+
+.table.-sm tbody td {
+  padding-left: 0.4rem !important;
+  padding-right: 0.4rem !important;
+  word-break: break-all;
+}
+
+.table.-x > table > tbody > tr > th {
+  padding-right: 1rem;
+  padding-left: 1rem;
+  text-align: center;
+}
+
+.table.-x > table > tbody > tr > td {
+  padding-right: 1rem;
+  padding-left: 1rem;
+  text-align: left;
+}
+
+.scroll-table {
+  -webkit-overflow-scrolling: touch;
+  margin: 1.1rem 0 0.6rem;
+}
+
+.scroll-table:first-child {
+  margin-top: 0;
+}
+
+.scroll-table:last-child {
+  margin-bottom: 0;
+}
+
+.scroll-table.-expand {
+  margin-right: var(--out);
+  margin-left: var(--out);
+}
+
+.scroll-table::-webkit-scrollbar {
+  display: none;
+}
+
+.scroll-table thead th,
+.scroll-table tbody th,
+.scroll-table tbody td {
+  min-width: 10rem;
+}
+
+.scroll-table.-sm thead th,
+.scroll-table.-sm tbody th,
+.scroll-table.-sm tbody td {
+  min-width: calc((100vw - var(--in) * 2) / 4);
+}
+
+.scroll-table.-md thead th,
+.scroll-table.-md tbody th,
+.scroll-table.-md tbody td {
+  min-width: calc((100vw - var(--in) * 2) / 3);
+}
+
+.scroll-table.-lg thead th,
+.scroll-table.-lg tbody th,
+.scroll-table.-lg tbody td {
+  min-width: calc((100vw - var(--in) * 2) / 2);
+}
+
+.scroll-table.-x {
+  overflow-x: auto;
+  margin: 1.6rem var(--out);
+  transform: translate3d(0, 0, 0);
+}
+
+.scroll-table.-x.-fixed {
+  margin: 1.6rem var(--out) 0.8rem 0;
+}
+
+.scroll-table.-x .table {
+  display: inline-block;
+  margin: 0 var(--in);
+  vertical-align: top;
+}
+
+.scroll-table.-x.-fixed .table {
+  margin-left: 0;
+}
+
+.scroll-table.-x table {
+  table-layout: auto;
+}
+
+.scroll-table.-x.-fixed tbody th {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+}
+
+.scroll-table.-x.-fixed tbody th:after {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: -1px;
+  height: 100%;
+  border-right: 1px solid var(--table-line2);
+}
+
+.scroll-table.-x.-fixed tbody th + td {
+  border-left: 0;
+}
+
+.scroll-table.-y .table {
+  overflow-y: auto;
+}
+
+.scroll-table.-y.-fixed thead th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+
+.scroll-table.-y.-fixed thead th:after {
+  content: '';
+  position: absolute;
+  bottom: -1px;
+  right: 0;
+  width: 100%;
+  border-bottom: 1px solid var(--table-line2);
+}

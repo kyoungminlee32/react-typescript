@@ -1,0 +1,187 @@
+@charset "utf-8";
+
+.gh__utils {
+  display: flex;
+  align-items: center;
+  margin-left: auto;
+  height: 5rem;
+}
+.gh__util {
+  display: block;
+  position: relative;
+  width: 5rem;
+  height: 100%;
+  border-left: 1px solid var(--M2);
+  background-color: transparent;
+  cursor: pointer;
+}
+.gh__util:hover {
+  background-color: var(--M1);
+}
+.gh__util span {
+  visibility: hidden;
+  opacity: 0;
+  position: absolute;
+  top: calc(100% + 1rem);
+  left: 50%;
+  padding: 0.2rem 0.5rem;
+  border: 1px solid var(--M2);
+  border-radius: 0.4rem;
+  background-color: var(--M1);
+  box-shadow: 0 0.2rem 1rem 0 rgba(0, 0, 0, 0.15);
+  color: var(--M9);
+  font-weight: bold;
+  font-size: 1.3rem;
+  white-space: nowrap;
+  transform: translateX(-50%);
+  transition:
+    visiblity 0.2s,
+    opacity 0.2s;
+}
+.gh__util:hover span {
+  visibility: visible;
+  opacity: 1;
+}
+.gh__util:last-child span {
+  left: auto;
+  right: 0.5rem;
+  transform: none;
+}
+
+.gh__util.-heading {
+  position: relative;
+}
+.gh__util.-heading:before {
+  content: '<H>';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  color: var(--M4);
+  font-weight: bold;
+  font-size: 1.6rem;
+  line-height: 1;
+  font-family: Consolas;
+  transform: translate(-50%, -50%);
+}
+.gh__util.-heading:hover:before {
+  color: var(--M9);
+}
+.gh__util.-heading.-active:before {
+  color: var(--point);
+}
+
+.gh__util.-point:before {
+  content: attr(data-color);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 1.9rem;
+  height: 1.9rem;
+  border: 0.2rem solid var(--P1);
+  border-radius: 50%;
+  color: var(--P1);
+  font: 900 1.2rem/1 Arial;
+  transform: translate(-50%, -50%);
+}
+.gh__util.-point:hover:before {
+  border-color: var(--P1);
+  color: var(--P1);
+}
+.gh__util.-point.-active:before,
+[id*='colour'] .gh__util.-point:before {
+  border-color: var(--point);
+  color: var(--point);
+}
+#colour2 .gh__util.-point:before {
+  content: '2';
+}
+#colour3 .gh__util.-point:before {
+  content: '3';
+}
+#colour4 .gh__util.-point:before {
+  content: '4';
+}
+#colour5 .gh__util.-point:before {
+  content: '5';
+}
+#colour6 .gh__util.-point:before {
+  content: '6';
+}
+#colour7 .gh__util.-point:before {
+  content: '7';
+}
+#colour8 .gh__util.-point:before {
+  content: '8';
+}
+
+.gh__util.-dark:before {
+  content: '';
+  position: absolute;
+  top: 1.7rem;
+  left: 1.7rem;
+  width: 1.5rem;
+  height: 1.5rem;
+  border: 0.2rem solid var(--M4);
+  border-radius: 50%;
+}
+.gh__util.-dark:hover:before {
+  border-color: lightcoral;
+  background-color: lightcoral;
+}
+.gh__util.-dark.-active:before {
+  z-index: 1;
+  width: 1.3rem;
+  height: 1.3rem;
+  border: none;
+  background-color: var(--M3);
+  transform: translate(0.6rem, -0.2rem);
+}
+.gh__util.-dark.-active:hover:before {
+  background-color: var(--M2);
+  transition: transform 0.4s;
+}
+.gh__util.-dark:after {
+  content: '';
+  position: absolute;
+  top: 1.2rem;
+  left: 1.2rem;
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 0.2rem dotted var(--M4);
+  border-radius: 50%;
+  transform-origin: 50%;
+  transition: all 0.2s;
+}
+.gh__util.-dark:hover:after {
+  border-color: lightcoral;
+}
+.gh__util.-dark:hover:not(.-active):after {
+  animation: flare 6s linear infinite;
+}
+.gh__util.-dark.-active:after {
+  top: 1.4rem;
+  left: 1.4rem;
+  width: 2.1rem;
+  height: 2.1rem;
+  border: none;
+  background-color: lightyellow;
+}
+
+:global(.page) .gh__utils {
+  position: fixed;
+  right: 0;
+  bottom: 8rem;
+  z-index: 300;
+}
+/* :has() 구형 미지원 브라우저 */
+/* @supports selector(:has(*)) {
+  .page .header:has(+ .fixer) {
+    padding-bottom: 13.6rem;
+  }
+} */
+:global(.page):not(:has(:global(.buttons))) .gh__utils {
+  bottom: 0;
+}

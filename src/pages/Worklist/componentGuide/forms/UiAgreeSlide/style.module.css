@@ -1,0 +1,87 @@
+@charset "utf-8";
+
+/* =================================================
+   1. 약관 레이아웃 공통 (Agree Container)
+   ================================================= */
+.agree {
+  position: relative;
+  margin: 1.6rem 0 0;
+  border: 1px solid var(--line1);
+  border-radius: 1.2rem;
+}
+.agree:first-child {
+  margin-top: 0;
+}
+.agree:last-child {
+  margin-bottom: 0;
+}
+
+/* =================================================
+   2. 약관 제목 영역 (Title & Top Checkbox)
+   ================================================= */
+.agree .title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  padding: 2rem;
+  color: var(--font1);
+  font-size: 1.6rem;
+  font-weight: bold;
+  width: 100%;
+  background: none;
+}
+.agree .title .checkbox {
+  flex: 1;
+}
+.agree .title ~ .panel {
+  padding: 0 2rem;
+}
+.agree.-active .title ~ .panel {
+  padding: 2rem 0;
+  margin: 0 2rem;
+  border-top: 1px solid var(--line2);
+}
+.agree.-active .marker::after {
+  transform: rotate(180deg);
+}
+
+/* =================================================
+   3. 약관 내용 패널
+   ================================================= */
+.agree .panel {
+  color: var(--font2);
+  font-size: 1.4rem;
+  display: grid;
+  grid-template-rows: 0fr;
+  transition:
+    grid-template-rows 0.3s ease-out,
+    padding-top 0.3s ease-out;
+}
+.agree .panel .panelInner {
+  overflow: hidden;
+  min-height: 0;
+}
+.agree.-active .panel {
+  grid-template-rows: 1fr;
+  padding-top: 0.8rem;
+}
+.agree .panel .p {
+  font-size: 1.4rem;
+}
+
+/* ==========================================================
+  4. 아코디언
+========================================================== */
+.agree.-active .marker {
+  transform: rotate(180deg);
+}
+.marker {
+  margin-left: auto;
+  top: 2.2rem;
+  right: 2.4rem;
+  width: 2.4rem;
+  height: 2.4rem;
+  background: url(@/assets/imgs/ico/common/ico-v13-B.png) no-repeat 50% 50% /
+    1.2rem 0.7rem;
+  transition: transform 0.3s ease;
+}

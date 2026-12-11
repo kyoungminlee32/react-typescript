@@ -1,0 +1,72 @@
+@charset "utf-8";
+
+/* 공통 리스트 기본 */
+.ul {
+  margin: 0.6rem 0;
+  padding: 0 var(--indent, 0) 0 0;
+  font-style: normal;
+  font-weight: normal;
+  text-indent: 0;
+}
+
+.ul .ul {
+  padding-top: 0.6rem;
+  font-style: normal;
+  font-weight: normal;
+}
+
+.ul .ul:first-child {
+  padding-top: 0.667em;
+}
+
+.ul > li {
+  position: relative;
+  padding-left: 1.2rem;
+  color: var(--font1);
+  font-size: 1.4rem;
+  font-style: normal;
+  font-weight: normal;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+  text-align: left;
+}
+
+.ul > li + li {
+  margin-top: 1.2rem;
+}
+
+.ul > li::before {
+  content: '';
+  position: absolute;
+  left: calc(var(--indent, 0) + 0.2rem);
+}
+
+/* 불렛 & 대시 공통 */
+.ul.-bullet > li::before,
+.ul.-dash > li::before {
+  left: 0;
+  background-color: var(--font1);
+}
+
+/* 불렛 타입 (.-bullet) */
+.ul.-bullet > li::before {
+  top: 0.9rem;
+  width: 0.4rem;
+  height: 0.4rem;
+  border-radius: 50%;
+}
+
+.ul.-bullet > li .-dash li {
+  color: var(--font3);
+}
+
+.ul.-bullet > li .-dash li::before {
+  background-color: var(--font3);
+}
+
+/* 대시 타입 (.-dash) */
+.ul.-dash > li::before {
+  top: 1.1rem;
+  width: 0.4rem;
+  height: 1px;
+}

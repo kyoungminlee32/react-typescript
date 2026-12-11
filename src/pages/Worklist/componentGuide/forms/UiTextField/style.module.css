@@ -1,0 +1,111 @@
+@charset "utf-8";
+
+/* ==========================================
+   1. 폼 필드 기본 레이아웃 (Form Field Base)
+   ========================================== */
+.field:first-child {
+  margin-top: 0;
+}
+.field {
+  text-align: left;
+  margin-top: 5rem;
+}
+.field label {
+  display: block;
+  margin-bottom: 1.2rem;
+  color: var(--font3);
+  font-size: 1.4rem;
+  line-height: 1.3;
+}
+.field p {
+  margin-top: 1.2rem;
+  color: var(--font3);
+  font-size: 1.3rem;
+  line-height: 1.35;
+}
+/* ==========================================
+   2. 텍스트에어리어 컴포넌트 (Textarea)
+   ========================================== */
+.textarea {
+  position: relative;
+}
+.textarea textarea {
+  display: block;
+  width: 100%;
+  min-height: 9rem;
+  padding: 2rem;
+  border: 1px solid var(--line2);
+  border-radius: 1.2rem;
+  background-color: var(--bg1);
+  color: var(--font1);
+  font-size: 1.6rem;
+  line-height: 1.5;
+  letter-spacing: -0.025em;
+  resize: none;
+  transition: border-color 0.3s;
+}
+.textarea textarea::placeholder {
+  color: var(--placeholder-color);
+}
+.textarea textarea:focus {
+  border-color: var(--point);
+}
+.textarea textarea[readonly]:focus {
+  border-color: var(--line2);
+}
+.textarea textarea[disabled] {
+  background-color: rgba(255, 255, 255, 0);
+  color: var(--font5);
+  opacity: 1;
+}
+
+/* 삭제(Clear) 버튼 및 포커스 상태 */
+.textarea .clear {
+  position: absolute;
+  top: 1.8rem;
+  right: 1.4rem;
+  width: 1.8rem;
+  height: 1.8rem;
+  border: none;
+  background: var(--clear-icon) no-repeat 0 0 / cover;
+  opacity: 0;
+}
+.textarea .clear:focus,
+.-focused .clear {
+  z-index: 1;
+  opacity: 1;
+}
+.textarea .clear:focus {
+  outline: auto;
+}
+.-success label,
+.-success p {
+  color: var(--point) !important;
+}
+.-success textarea {
+  border-color: var(--point) !important;
+}
+.-error label,
+.-error p {
+  color: var(--red) !important;
+}
+.-error textarea {
+  border-color: var(--red) !important;
+}
+
+/* ==========================================
+   3. 글자 수 카운터 (Text Counter)
+   ========================================== */
+.field .text-count {
+  margin-top: 1.4rem;
+  padding: 0 var(--indent);
+  color: var(--font3);
+  font-size: 1.4rem;
+  text-align: right;
+}
+.field .text-count.-limit {
+  color: var(--red);
+}
+.field .total::before {
+  content: ' / ';
+}

@@ -1,0 +1,25 @@
+@charset "utf-8";
+
+:global(.mySwiper) {
+  position: inherit;
+}
+
+:global(.swiper-pagination) {
+  bottom: 2rem !important;
+  z-index: 1000;
+}
+
+:global(.swiper-pagination-bullet) {
+  width: 1.4rem;
+  height: 1.4rem;
+  opacity: 1;
+}
+
+:global(.swiper-pagination-bullet-active) {
+  background-color: var(--P16);
+}
+
+:global(.swiper-button-next),
+:global(.swiper-button-prev) {
+  color: var(--POINT_COLOR);
+}

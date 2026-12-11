@@ -1,0 +1,121 @@
+@charset "utf-8";
+
+/* ==========================================
+   1. 기본 버튼 (Base Button)
+   ========================================== */
+.button {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  min-height: 4.2rem;
+  padding: 0.6rem 1.6rem;
+  border: 1px solid var(--border-button);
+  border-radius: 1.2rem;
+  background-color: transparent;
+  color: var(--color-button);
+  font-size: 1.5rem;
+  font-weight: 600;
+  line-height: 1.2;
+  text-align: center;
+  word-break: break-word;
+  user-select: none;
+  transition:
+    border-color 0.3s,
+    background-color 0.3s,
+    color 0.3s;
+}
+
+/* ==========================================
+   2. 버튼 크기 (Size Variations)
+   ========================================== */
+.button.-xs {
+  min-height: 3rem;
+  padding: 0.2rem 1.2rem;
+  border-radius: 0.6rem;
+  font-size: 1.3rem;
+  font-weight: 400;
+}
+
+/* xs 크기이면서 라운드형일 때 */
+.button.-xs.-round {
+  border-radius: 1.2rem;
+}
+
+.button.-sm {
+  min-height: 3.6rem;
+  padding: 0.85rem 1.2rem;
+  border-radius: 0.8rem;
+  font-size: 1.4rem;
+  font-weight: 600;
+}
+
+.button.-lg {
+  min-height: 5.6rem;
+  padding: 1rem 0;
+  border-radius: 1.4rem;
+  font-size: 1.8rem;
+  font-weight: 600;
+}
+
+/* ==========================================
+   3. 버튼 종류 및 상태 (Types & States)
+   ========================================== */
+/* 프라이머리 (Primary) */
+.button.-primary {
+  border-color: var(--border-button-primary);
+  background-color: var(--bg-button-primary);
+  color: var(--color-button-primary);
+  font-weight: 500;
+}
+
+.button.-primary:active {
+  border-color: var(--border-button-primary-active);
+  background-color: var(--bg-button-primary-active);
+  transition: none;
+}
+
+.button.-primary[disabled],
+.button.-primary.-disabled {
+  border-color: var(--border-button-primary-disabled);
+  background-color: var(--bg-button-primary-disabled);
+  color: var(--color-button-primary-disabled);
+}
+
+/* 세컨더리 (Secondary) */
+.button.-secondary {
+  border-color: var(--border-button-secondary);
+  color: var(--color-button-secondary);
+  font-weight: 600;
+}
+
+.button.-secondary:active {
+  border-color: var(--border-button-secondary-active);
+  background-color: var(--bg-button-secondary-active);
+  color: var(--color-button-secondary-active);
+  transition: none;
+}
+
+.button.-secondary[disabled],
+.button.-secondary.-disabled {
+  border-color: var(--border-button-secondary-disabled);
+  color: var(--color-button-secondary-disabled);
+}
+
+/* ==========================================
+   4. 하단 고정 영역 (Fixer)
+   ========================================== */
+.fixer {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  z-index: 100;
+  width: 100%;
+  padding: 1rem var(--in) 3.2rem;
+  background-color: var(--bg-root);
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0) 0%,
+    var(--G10) 0.8rem
+  );
+}

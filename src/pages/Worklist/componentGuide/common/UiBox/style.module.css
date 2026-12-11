@@ -1,0 +1,34 @@
+@charset "utf-8";
+
+.box {
+  padding: 2rem 1.6rem;
+  border-radius: 1.6rem;
+  background-color: var(--G09);
+}
+.box.-sm,
+.line-box.-sm {
+  padding: 1.1rem 1.6rem;
+}
+.box.-xs,
+.line-box.xs {
+  padding: 0.6rem 1.6rem;
+  border-radius: 1.6rem;
+}
+.box > .title {
+  margin-bottom: 0.2rem;
+  color: var(--font1);
+  font-weight: bold;
+  font-size: 1.6rem;
+}
+.box .title + .p {
+  margin-top: 0;
+}
+.line-box > .p,
+.box .p {
+  font-size: 1.4rem;
+  line-height: 1.7;
+}
+.line-box {
+  border: 1px solid var(--line2);
+  background-color: var(--G10);
+}

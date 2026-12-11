@@ -1,0 +1,64 @@
+@charset "utf-8";
+
+/* ==========================================
+   1. 단독 제목 (Heading)
+   ========================================== */
+.h2 {
+  margin-bottom: 1.2rem;
+  font-size: 2.2rem;
+  font-weight: bold;
+  line-height: 1.4;
+  letter-spacing: -0.08rem;
+}
+
+/* ==========================================
+   2. H2 그룹 (Heading Group)
+   ========================================== */
+.h2-group {
+  margin-bottom: 3rem;
+}
+.h2-group .h2 {
+  margin: 0;
+  text-align: left;
+}
+.h2-group .sub {
+  padding: 0;
+  color: var(--font3);
+  font-size: 1.3rem;
+  text-align: left;
+}
+.h2-group .desc {
+  margin: 1.3rem 0;
+  color: var(--font2);
+  font-size: 1.5rem;
+  letter-spacing: -0.08rem;
+  text-align: left;
+}
+
+/* ==========================================
+   3. 텍스트 강조 및 하이라이트 (Highlights & Typography)
+   ========================================== */
+.highlight {
+  display: inline-block;
+  position: relative;
+  z-index: 1;
+}
+.highlight::after {
+  content: '';
+  position: absolute;
+  bottom: 0.1em;
+  left: 0;
+  z-index: -1;
+  width: 100%;
+  height: 0.4645em;
+  background-color: var(--bg-highlight);
+}
+.point {
+  margin: 0 0.2rem;
+  color: var(--point);
+  font-weight: bold;
+}
+.emphasis {
+  color: var(--blue);
+  font-weight: bold;
+}

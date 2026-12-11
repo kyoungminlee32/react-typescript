@@ -1,0 +1,174 @@
+// import './index.css';
+import styles from './worklist.module.css';
+
+import { Link } from 'react-router-dom';
+
+const Worklist = () => {
+  return (
+    <div className={styles.worklist}>
+      <div className={styles.skipNav}>
+        <a href='#main'>본문 바로가기</a>
+        <a href='#gnb'>메뉴 바로가기</a>
+      </div>
+      <header>
+        <div className={styles.title}>
+          <div className={styles.subject}>
+            {/* <img src="./com/images/guide_logo_nh.svg" alt="NH Bank, NH 농협" className="nhLogo"> */}
+            <span className={styles.headerTit}>
+              <em className={styles.headerYear}>UI/UX Guide SYSTEM</em> |
+              <em className='prj'>금상몰</em>
+            </span>
+            {/* <div className="total"><em>진행률 </em><span></span></div> */}
+          </div>
+          <div className={styles.search}>
+            <input type='text' id='tableSearch' placeholder='검색어입력' />
+          </div>
+          <div className={styles.menu}>
+            <ul>
+              <li>
+                <Link
+                  to='pubList.html'
+                  className={styles.active}
+                  title='선택됨'
+                >
+                  퍼블리스트
+                </Link>
+              </li>
+              <li>
+                <Link to='guide.html'>UI가이드</Link>
+              </li>
+              <li>
+                <Link to='docs.html'>컨벤션</Link>
+              </li>
+            </ul>
+          </div>
+        </div>
+        <nav className={styles.gnb}>
+          <ul>
+            {/* gnb는 depth1로 자동생성됩니다. */}
+            <li>
+              <span>전체보기</span>
+            </li>
+            <li>
+              <span>2025_상시</span>
+            </li>
+          </ul>
+        </nav>
+      </header>
+      <main id='main' className={styles.pubList}>
+        <table className='dataTable compact'>
+          <thead>
+            <tr>
+              <th>Lv1</th>
+              <th>Lv2</th>
+              <th>Lv3</th>
+              <th>Lv4</th>
+              <th>Lv5</th>
+              <th>Lv6</th>
+              <th>Lv7</th>
+              <th>화면ID</th>
+              <th>담당</th>
+              <th>완료일</th>
+              <th>최근수정일</th>
+              <th>수정내역</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td className='lv1'>1</td>
+              <td className='lv2'>A타입 인터랙션</td>
+              <td className='lv3'></td>
+              <td className='lv4'></td>
+              <td className='lv5'></td>
+              <td className='lv6'></td>
+              <td className='lv7'></td>
+              <td className={styles.func}>
+                <input
+                  type='radio'
+                  className={styles['iframe-select']}
+                  name='iframename'
+                />
+                <Link
+                  to='/prototype/A-type/html/A-type'
+                  className='linked'
+                  target='_blank'
+                >
+                  A타입인터랙션 샘플
+                </Link>
+              </td>
+              <td className={styles.user}>이경민</td>
+              <td className={styles.date}>
+                <span></span>
+              </td>
+              <td className={styles.cf1}></td>
+              <td className={styles.note}></td>
+            </tr>
+            <tr>
+              <td className='lv1'>2</td>
+              <td className='lv2'>A타입 인터랙션</td>
+              <td className='lv3'></td>
+              <td className='lv4'></td>
+              <td className='lv5'></td>
+              <td className='lv6'></td>
+              <td className='lv7'></td>
+              <td className={styles.func}>
+                <input
+                  type='radio'
+                  className={styles['iframe-select']}
+                  name='iframename'
+                />
+                <Link
+                  to='/prototype/A-type/html/A-type-2'
+                  className='linked'
+                  target='_blank'
+                >
+                  A타입인터랙션 샘플2
+                </Link>
+              </td>
+              <td className={styles.user}>이경민</td>
+              <td className={styles.date}>
+                <span></span>
+              </td>
+              <td className={styles.cf1}></td>
+              <td className={styles.note}></td>
+            </tr>
+            <tr>
+              <td className='lv1'>3</td>
+              <td className='lv2'>B타입 인터랙션</td>
+              <td className='lv3'></td>
+              <td className='lv4'></td>
+              <td className='lv5'></td>
+              <td className='lv6'></td>
+              <td className='lv7'></td>
+              <td className={styles.func}>
+                <input
+                  type='radio'
+                  className={styles['iframe-select']}
+                  name='iframename'
+                />
+                <Link
+                  to='/prototype/B-type/html/B-type'
+                  className='linked'
+                  target='_blank'
+                >
+                  B타입인터랙션 샘플
+                </Link>
+              </td>
+              <td className={styles.user}>이경민</td>
+              <td className={styles.date}>
+                <span></span>
+              </td>
+              <td className={styles.cf1}></td>
+              <td className={styles.note}></td>
+            </tr>
+          </tbody>
+        </table>
+      </main>
+      <footer>
+        <address>Copyright © test. All Rights Reserved.</address>
+      </footer>
+    </div>
+  );
+};
+
+export default Worklist;

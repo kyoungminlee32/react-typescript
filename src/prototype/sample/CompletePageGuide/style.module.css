@@ -1,0 +1,73 @@
+@charset "utf-8";
+
+:global(.page):not(:has(:global(.header))) :global(.content) {
+  padding-top: 7.8rem;
+}
+
+/* 메시지 */
+.messages {
+  padding-bottom: 4.7rem;
+  text-align: center;
+}
+.messages .logo {
+  margin-bottom: 2.2rem;
+}
+.messages .message {
+  padding-top: 0.7rem;
+  color: var(--font1);
+  font-weight: bold;
+  font-size: 2.2rem;
+  line-height: 1.2;
+  word-break: keep-all;
+}
+.messages.-success .message:before {
+  content: '';
+  display: block;
+  width: 5.6rem;
+  height: 5.6rem;
+  margin: 0 auto 1.6rem;
+  background: url(@/assets/imgs/ico/common/ico-success.png) no-repeat 50% /
+    cover;
+}
+.messages .desc {
+  margin-top: 2.1rem;
+  color: var(--font2);
+  font-size: 1.6rem;
+}
+.dls {
+  padding-top: 2rem;
+  border-top: 1px solid var(--line2);
+  border-bottom: 1px solid var(--line2);
+}
+/* 더보기 버튼 */
+.dls > .more {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  bottom: 0;
+  left: 50%;
+  height: 5rem;
+  border: none;
+  border-radius: 0.4rem;
+  background-color: transparent;
+  color: var(--font3);
+  font-size: 1.5rem;
+  transform: translateX(-50%);
+}
+.dls > .more::after {
+  content: '';
+  display: inline-block;
+  width: 2rem;
+  height: 1.2rem;
+  margin: 0 0.5rem;
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 22.27'%3E%3Cpath d='M40 1.5a1.48 1.48 0 01-.43 1.06L20.01 22.27.45 2.87A1.5 1.5 0 112.56.74l17.43 17.29L37.44.45a1.5 1.5 0 012.56 1z' fill='%23999'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
+  transition: transform 0.3s ease;
+}
+/* 더보기 화살표 회전 */
+.dls.-active > .more::after {
+  transform: rotateX(180deg);
+}

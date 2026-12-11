@@ -1,0 +1,32 @@
+@charset "utf-8";
+
+/* ==========================================
+   단독 제목 (Heading)
+   ========================================== */
+.h2 {
+  margin-bottom: 1.2rem;
+  font-size: 2.2rem;
+  font-weight: bold;
+  line-height: 1.4;
+  letter-spacing: -0.08rem;
+}
+
+/* H2 그룹 */
+.h2-group {
+  margin-bottom: 3rem;
+}
+.h2-group .h2 {
+  margin: 0;
+  text-align: left;
+}
+.h2-group .sub {
+  margin-bottom: 1rem;
+  color: var(--font1);
+  font-size: 1.8rem;
+}
+.h2-group .desc {
+  margin: 1.3rem 0;
+  color: var(--font2);
+  font-size: 1.5rem;
+  letter-spacing: -0.08rem;
+}

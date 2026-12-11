@@ -14,6 +14,26 @@ import { Routes, Route } from 'react-router-dom'; // Routes, Route 임포트 문
 import Layout from './layouts/Layout'; // 보여줄 컴포넌트 임포트
 import { MENU_ITEMS } from './components/Header/menuData';
 
+// 헤더,사이드바 없는 페이지 경로 설정
+import { AType } from './prototype/A-type/html/A-type';
+import { AType2 } from './prototype/A-type/html/A-type-2';
+import { BType } from './prototype/B-type/html/B-type';
+import GuideList from './pages/Worklist/GuideList';
+import Main from './pages/Nomade/Pages/Main';
+import { SubPageGuide } from './prototype/sample/SubPageGuide';
+import { PopupGuide } from './prototype/sample/PopupGuide';
+import { LayerGuide } from './prototype/sample/LayerGuide';
+import { AlertGuide } from './prototype/sample/AlertGuide';
+import { CompletePageGuide } from './prototype/sample/CompletePageGuide';
+import { TermsAgreementGuide } from './prototype/sample/TermsAgreementGuide';
+import { AgreeGuide } from './prototype/sample/AgreeGuide';
+import { TermsAgreeAllGuide } from './prototype/sample/TermsAgreeAllGuide';
+import { SelectionGuide } from './prototype/sample/SelectionGuide';
+import { AlertListGuide } from './prototype/sample/AlertListGuide';
+import { ShareGuide } from './prototype/sample/ShareGuide';
+
+import PageLayout from './pages/Nomade/Pages/PageLayout';
+
 // 1. 애니메이션 키프레임 정의
 const spin = keyframes`
   from {
@@ -25,7 +45,7 @@ const spin = keyframes`
 `;
 
 const AppContainer = styled.div`
-  text-align: center;
+  // text-align: center;
 `;
 const AppHeader = styled.header`
   background-color: #282c34;
@@ -80,6 +100,46 @@ function App() {
           {MENU_ITEMS.map((item) => (
             <Route key={item.to} path={item.to} element={item.element} />
           ))}
+          {/* 헤더,사이드바 없는 페이지 */}
+          <Route path='/prototype/A-type/html/A-type' element={<AType />} />
+          <Route path='/prototype/A-type/html/A-type-2' element={<AType2 />} />
+          <Route path='/prototype/B-type/html/B-type' element={<BType />} />
+          <Route path='/pages/Worklist/GuideList' element={<GuideList />} />
+          <Route path='/pages/Nomade/Pages/Main' element={<Main />} />
+          <Route
+            path='/prototype/sample/SubPageGuide'
+            element={<SubPageGuide />}
+          />
+          <Route path='/prototype/sample/PopupGuide' element={<PopupGuide />} />
+          <Route path='/prototype/sample/LayerGuide' element={<LayerGuide />} />
+          <Route
+            path='/prototype/sample/CompletePageGuide'
+            element={<CompletePageGuide />}
+          />
+          <Route path='/prototype/sample/AlertGuide' element={<AlertGuide />} />
+
+          <Route
+            path='/prototype/sample/TermsAgreementGuide'
+            element={<TermsAgreementGuide />}
+          />
+          <Route path='/prototype/sample/AgreeGuide' element={<AgreeGuide />} />
+          <Route
+            path='/prototype/sample/TermsAgreeAllGuide'
+            element={<TermsAgreeAllGuide />}
+          />
+          <Route
+            path='/prototype/sample/SelectionGuide'
+            element={<SelectionGuide />}
+          />
+          <Route
+            path='/prototype/sample/AlertListGuide'
+            element={<AlertListGuide />}
+          />
+          <Route path='/prototype/sample/ShareGuide' element={<ShareGuide />} />
+          <Route
+            path='/pages/Nomade/Pages/PageLayout'
+            element={<PageLayout />}
+          />
           <Route
             path='*'
             element={

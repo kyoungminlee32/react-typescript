@@ -1,0 +1,71 @@
+/* 공유하기 */
+.shares {
+  display: flex;
+  justify-content: center;
+  margin-top: 6rem;
+}
+
+.shares:first-child {
+  margin-top: 0;
+}
+
+.shares li {
+  padding: 0 2.5rem;
+}
+
+.shares .share {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  padding-bottom: 2.1rem;
+  background-color: transparent;
+  color: var(--font1);
+  font-weight: bold;
+  font-size: 1.4rem;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.shares .share:before {
+  content: '';
+  display: block;
+  width: 5.2rem;
+  height: 5.2rem;
+  margin-bottom: 0.7rem;
+}
+
+.shares .share.-sms:before {
+  background: url(@/assets/imgs/ico/common/ico-share-sms.png) no-repeat 0 /
+    5.2rem;
+}
+
+.shares .share.-facebook:before {
+  background: url(@/assets/imgs/ico/common/ico-share-facebook.png) no-repeat 0 /
+    5.2rem;
+}
+
+.shares .share.-twitter:before {
+  background: url(@/assets/imgs/ico/common/ico-share-twitter.png) no-repeat 0 /
+    5.2rem;
+}
+
+.shares .share.-kakaostory:before {
+  background: url(@/assets/imgs/ico/common/ico-share-kakaostory.png) no-repeat
+    0 / 5.2rem;
+}
+
+.shares .share.-kakao:before {
+  background: url(@/assets/imgs/ico/common/ico-share-kakao.png) no-repeat 0 /
+    5.2rem;
+}
+
+.shares .share.-clipboard:before {
+  background: url(@/assets/imgs/ico/common/ico-share-clipboard.png) no-repeat
+    0 / 5.2rem;
+}
+
+.shares .share.-share:before {
+  background: url(@/assets/imgs/ico/common/ico-share-share.png) no-repeat 0 /
+    5.2rem;
+}

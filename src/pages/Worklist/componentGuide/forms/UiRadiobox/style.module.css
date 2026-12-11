@@ -1,0 +1,240 @@
+@charset "utf-8";
+
+/* ==========================================================
+  1. 컴포넌트 전용 CSS 커스텀 변수 (Checkbox)
+========================================================== */
+body,
+:root {
+  /* radio */
+  --bg-radio: var(--G10);
+  --bg-radio-checked: var(--point);
+  --bg-radio-disabled: var(--G09);
+  --bg-radio-checked-disabled: var(--F10);
+  --border-radio: var(--G06);
+  --border-radio-checked: var(--point);
+  --border-radio-disabled: var(--G06);
+  --border-radio-checked-disabled: var(--G09);
+  --color-radio: var(--F01);
+  --color-radio-checked: var(--F01);
+  --color-radio-disabled: var(--F04);
+  --color-radio-checked-disabled: var(--F04);
+  /* radio group */
+  --bg-box-radio: var(--G09);
+  --bg-box-radio-checked: var(--G10);
+  --border-box-radio: var(--G06);
+  --border-box-radio-checked: var(--G01);
+  --color-box-radio: var(--F04);
+  --color-box-radio-checked: var(--F01);
+}
+:global(body.dark-mode) {
+  /* radio */
+  --bg-radio: var(--G06);
+  --bg-radio-checked: var(--point);
+  --bg-radio-disabled: var(--G08);
+  --bg-radio-checked-disabled: var(--F01);
+  --border-radio: var(--G06);
+  --border-radio-checked: var(--point);
+  --border-radio-disabled: var(--G06);
+  --border-radio-checked-disabled: var(--G09);
+  --color-radio: var(--F01);
+  --color-radio-checked: var(--F01);
+  --color-radio-disabled: var(--F04);
+  --color-radio-checked-disabled: var(--F01);
+  /* radio group */
+  --bg-box-radio: var(--G09);
+  --bg-box-radio-checked: transparent;
+  --border-box-radio: var(--G06);
+  --border-box-radio-checked: var(--G01);
+  --color-box-radio: var(--F04);
+  --color-box-radio-checked: var(--F01);
+}
+
+/* ==========================================================
+  2. 기본 체크박스 레이아웃 및 스타일 (.checkbox)
+========================================================== */
+/* 라디오 */
+.radio {
+  display: inline-flex;
+}
+.radio input {
+  position: absolute;
+  width: 2.8rem;
+  height: 2.8rem;
+  border-radius: 50%;
+  background-color: rgba(0, 0, 0, 0);
+  -webkit-appearance: none;
+  appearance: none;
+}
+.radio label {
+  display: inline-flex;
+  align-items: flex-start;
+  flex: 1;
+  position: relative;
+  min-height: 2.8rem;
+  padding-left: 3.8rem;
+  color: var(--color-radio);
+  font-size: 1.6rem;
+  word-break: break-all;
+  cursor: pointer;
+}
+.radio label::before,
+.radio label::after {
+  content: '';
+  position: absolute;
+  border-radius: 50%;
+}
+.radio label::before {
+  top: 0;
+  left: 0;
+  width: 2.8rem;
+  height: 2.8rem;
+  border: 1px solid var(--border-radio);
+}
+.radio label::after {
+  top: 0.8rem;
+  left: 0.8rem;
+  width: 1.2rem;
+  height: 1.2rem;
+  box-shadow: 0 0 0 0 var(--border-radio);
+  box-shadow: none;
+  background-color: #e1e1e1;
+  overflow: hidden;
+  transition: box-shadow 0.3s cubic-bezier(0.25, 0, 0, 1);
+}
+
+/* 박스 버튼 라디오 */
+.box-btn-radio input {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  -webkit-appearance: none;
+  appearance: none;
+}
+.box-btn-radio label {
+  display: inline-flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  padding: 1.2rem 0.5rem;
+  background-color: #fff;
+  color: var(--color-box-radio);
+  color: #717171;
+  font-weight: normal;
+  font-size: 1.5rem;
+  line-height: 1.35;
+  text-align: center;
+  cursor: pointer;
+  border-radius: 1rem;
+  border: 1.5px solid #e6e6e6;
+}
+.box-btn-radio input + label {
+  padding: 1.4rem 1.6rem;
+  color: #00ac47;
+  border: 1px solid var(--G06);
+  color: var(--F07);
+}
+.box-btn-radio input:checked + label {
+  z-index: 3;
+  font-weight: normal;
+  border: 1px solid var(--point);
+  color: var(--point);
+}
+.box-btn-radio input[disabled]:checked + label {
+  color: var(--font1);
+  background-color: var(--bg1);
+  border-color: var(--bg1);
+}
+
+/* ==========================================================
+  3. 상태별 스타일 (Checked, Disabled, Mono)
+========================================================== */
+.radio input:checked ~ label::before {
+  opacity: 1;
+  border-color: var(--point);
+}
+.radio input:checked ~ label::after {
+  box-shadow: none;
+  background-color: var(--point);
+  transition: none;
+}
+.radio label::before,
+.radio input:checked ~ label::after {
+  transition: none;
+}
+.radio input:checked ~ label::before {
+  opacity: 1;
+  border-color: var(--point);
+}
+.radio input:checked ~ label::after {
+  box-shadow: none;
+  background-color: var(--point);
+}
+
+/* Disabled 상태 */
+.radio input[disabled] ~ label,
+.box-btn-radio input[disabled] + label {
+  color: var(--color-radio-disabled);
+}
+.radio input[disabled] ~ label::before {
+  border-color: var(--border-radio-disabled);
+  background-color: var(--bg-radio-disabled);
+}
+.radio input[disabled]:checked ~ label {
+  color: var(--color-radio-checked-disabled);
+}
+.radio input[disabled]:checked ~ label::before {
+  background-color: var(--G07);
+  border-color: var(--line2);
+}
+.radio input[disabled]:checked ~ label::after {
+  box-shadow: none;
+  background-color: var(--bg-radio-checked-disabled);
+}
+
+/* ==========================================================
+  4. 소형 체크박스 변형 (.-sm)
+========================================================== */
+.radio.-sm label {
+  padding-left: 3.2rem;
+  font-size: 1.5rem;
+  min-height: 2.4rem;
+  line-height: 1.6;
+}
+.radio.-sm label::before {
+  width: 2.4rem;
+  height: 2.4rem;
+}
+.radio.-sm label::after {
+  width: 1rem;
+  height: 1rem;
+  top: 0.7rem;
+  left: 0.7rem;
+}
+.box-btn-radio.-sm label {
+  line-height: 1.2;
+}
+.box-btn-radio.-sm input + label {
+  padding: 1rem 1.2rem;
+  font-size: 1.4rem;
+  border-radius: 0.8rem;
+}
+
+/* ==========================================================
+  5. 다크모드
+========================================================== */
+.dark-mode .radio label::after {
+  background-color: var(--bg-radio);
+}
+
+.dark-mode .radio input[disabled] ~ label::before {
+  border-color: var(--border-radio-disabled);
+}
+
+.dark-mode .radio input[disabled]:checked ~ label::before {
+  background-color: var(--G08);
+  border-color: var(--G08);
+}

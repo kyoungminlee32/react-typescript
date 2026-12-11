@@ -1,0 +1,302 @@
+@charset "utf-8";
+
+/* ==========================================================
+  1. 컴포넌트 전용 CSS 커스텀 변수 (Checkbox)
+========================================================== */
+:root {
+  /* buttons */
+  --border-button: var(--G06);
+  --border-button-active: var(--G06);
+  --border-button-disabled: var(--G07);
+
+  --color-button: var(--F01);
+  --color-button-active: var(--F01);
+  --color-button-disabled: var(--F06);
+
+  /* border-primary-button */
+  --bg-button-primary: var(--point);
+  --bg-button-primary-active: var(--active-color);
+  --bg-button-primary-disabled: var(--G07);
+
+  --border-button-primary: var(--point);
+  --border-button-primary-active: var(--active-color);
+  --border-button-primary-disabled: var(--G07);
+
+  --color-button-primary: var(--F10);
+  --color-button-primary-active: var(--F10);
+  --color-button-primary-disabled: var(--F04);
+
+  /* border-secondary-button */
+  --border-button-secondary: var(--point);
+  --border-button-secondary-active: var(--active-color);
+  --border-button-secondary-disabled: var(--G07);
+
+  --color-button-secondary: var(--point);
+  --color-button-secondary-active: var(--active-color);
+  --color-button-secondary-disabled: var(--F06);
+
+  /* border-round-button */
+  --border-round-button: var(--G06);
+  --border-round-button-disabled: var(--G07);
+
+  --color-round-button: var(--F01);
+  --color-round-button-disabled: var(--F06);
+}
+
+:global(body.dark-mode) {
+  /* buttons */
+  --border-button: var(--G06);
+  --border-button-active: var(--G06);
+  --border-button-disabled: var(--G07);
+
+  --color-button: var(--F01);
+  --color-button-active: var(--F04);
+  --color-button-disabled: var(--F06);
+
+  /* border-primary-button */
+  --bg-button-primary: var(--point);
+  --bg-button-primary-active: var(--active-color);
+  --bg-button-primary-disabled: var(--G09);
+
+  --border-button-primary: var(--point);
+  --border-button-primary-active: var(--active-color);
+  --border-button-primary-disabled: var(--G09);
+
+  --color-button-primary: var(--F01);
+  --color-button-primary-active: var(--F01);
+  --color-button-primary-disabled: var(--F04);
+
+  /* border-secondary-button */
+  --border-button-secondary: var(--point);
+  --border-button-secondary-active: var(--active-color);
+  --border-button-secondary-disabled: var(--G07);
+
+  --color-button-secondary: var(--point);
+  --color-button-secondary-active: var(--active-color);
+  --color-button-secondary-disabled: var(--F06);
+
+  /* border-round-button */
+  --border-round-button: var(--G06);
+  --border-round-button-disabled: var(--G07);
+
+  --color-round-button: var(--F01);
+  --color-round-button-disabled: var(--F06);
+}
+/* ==========================================
+   2. 기본 버튼 (Base Button)
+   ========================================== */
+.button:not(:last-child) {
+  margin-right: 1rem;
+}
+.-inline {
+  display: inline-flex;
+  width: auto;
+  flex: none;
+}
+.-block {
+  display: flex;
+  flex: 1;
+  width: 100%;
+}
+.button {
+  justify-content: center;
+  align-items: center;
+  min-height: 4.8rem;
+  padding: 0.6rem 1.6rem;
+  border: 1px solid var(--border-button);
+  border-radius: 1.2rem;
+  background-color: transparent;
+  color: var(--color-button);
+  font-size: 1.5rem;
+  font-weight: 600;
+  line-height: 1.2;
+  text-align: center;
+  word-break: break-word;
+  user-select: none;
+  transition:
+    border-color 0.3s,
+    background-color 0.3s,
+    color 0.3s;
+}
+.button:active {
+  color: var(--color-button-active);
+  transition: none;
+}
+.button[disabled],
+.button.-disabled {
+  border-color: var(--border-button-disabled);
+  color: var(--color-button-disabled);
+  cursor: default;
+}
+
+/* ==========================================
+   3. 버튼 종류 및 상태 (Types & States)
+   ========================================== */
+/* 프라이머리 (contained) */
+.-contained {
+  min-height: 5.6rem;
+  padding: 1rem 0;
+  border-color: var(--border-button-primary);
+  border-radius: 1.4rem;
+  background-color: var(--bg-button-primary);
+  color: var(--color-button-primary);
+  font-size: 1.8rem;
+  font-weight: 500;
+}
+.-contained:active {
+  border-color: var(--border-button-primary-active);
+  background-color: var(--bg-button-primary-active);
+  color: var(--color-button-primary);
+  transition: none;
+}
+.-contained[disabled],
+.-contained.-disabled {
+  border-color: var(--border-button-primary-disabled);
+  background-color: var(--bg-button-primary-disabled);
+  color: var(--color-button-primary-disabled);
+}
+
+/* 세컨더리 (outlined) */
+.-outlined {
+  border-color: var(--border-button-secondary);
+  color: var(--color-button-secondary);
+  font-weight: 600;
+}
+.-outlined:active {
+  border-color: var(--border-button-secondary-active);
+  background-color: var(--bg-button-secondary-active);
+  color: var(--color-button-secondary-active);
+  transition: none;
+}
+.-outlined[disabled],
+.-outlined.-disabled {
+  border-color: var(--border-button-secondary-disabled);
+  background-color: var(--bg-button-secondary-disabled);
+  color: var(--color-button-secondary-disabled);
+}
+.-default {
+  border-color: var(--border-button);
+}
+/* ==========================================
+   4. 버튼 크기 (Size Variations)
+   ========================================== */
+.-xsmall {
+  min-height: 3rem;
+  padding: 0.2rem 1.2rem;
+  border-radius: 0.6rem;
+  font-size: 1.3rem;
+  font-weight: 400;
+}
+.-small {
+  min-height: 3.6rem;
+  padding: 0.85rem 1.2rem;
+  border-radius: 0.8rem;
+  font-size: 1.4rem;
+  font-weight: 400;
+}
+.-medium {
+  min-height: 4.8rem;
+  padding: 0.6rem 1.6rem;
+  border-radius: 1.2rem;
+  font-size: 1.5rem;
+  font-weight: 500;
+}
+.-large {
+  min-height: 5.6rem;
+  padding: 1rem 0;
+  border-radius: 1.4rem;
+  font-size: 1.8rem;
+  font-weight: 600;
+}
+/* ==========================================
+   5. 유틸리티 버튼 (More / Goto / Add)
+   ========================================== */
+.more-button,
+.goto-button,
+.add-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 3.6rem;
+  margin-top: 0.9rem;
+  border: none;
+  border-radius: 0.8rem;
+  background-color: transparent;
+  color: var(--font2);
+  font-size: 1.5rem;
+  transition: background-color 0.6s;
+}
+.more-button:active,
+.goto-button:active,
+.add-button:active {
+  background-color: var(--bg1);
+  transition: none;
+}
+.more-button::after,
+.goto-button::after,
+.add-button::after {
+  content: '';
+  display: inline-block;
+  margin-left: 0.6rem;
+}
+.more-button::after {
+  width: 1.2rem;
+  height: 1.2rem;
+  background: url(@/assets/imgs/ico/common/ico-more.png) no-repeat 0 / cover;
+}
+.goto-button::after {
+  width: 1.2rem;
+  height: 0.7rem;
+  background: url(@/assets/imgs/ico/common/ico-v12-HB.png) no-repeat 0 / cover;
+  transform: rotate(-90deg);
+}
+.add-button {
+  height: 4.8rem;
+  border: 1px solid var(--line2);
+  color: var(--font1);
+  font-size: 1.7rem;
+}
+.add-button::after {
+  width: 1.2rem;
+  height: 1.2rem;
+  background: url(@/assets/imgs/ico/common/ico-add.png) no-repeat 0 / cover;
+}
+.download-button {
+  justify-content: flex-start;
+  min-height: 4.8rem;
+  padding-right: 4.5rem;
+  background: url(@/assets/imgs/ico/common/ico-download.png) no-repeat right
+    1.6rem center / 1.85rem auto;
+  text-align: left;
+}
+
+.mb-0 {
+  margin-bottom: 0;
+}
+.mb-10 {
+  margin-bottom: 1rem;
+}
+.mb-20 {
+  margin-bottom: 2rem;
+}
+:global(.fixer) {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  z-index: 100;
+  background-color: var(--bg-root);
+}
+:global(.buttons) {
+  display: flex;
+  flex-wrap: wrap;
+  padding: 2rem var(--in);
+}
+:global(.buttons:not(.-half)) > .button:nth-child(1) {
+  flex-basis: calc(34% - 0.6rem);
+}
+
+:global(.buttons:not(.-half)) > .button:nth-child(2) {
+  flex-basis: calc(66% - 0.6rem);
+}

@@ -1,0 +1,78 @@
+@charset "utf-8";
+
+/* ==========================================
+   1. 문단 컴포넌트 (Paragraph)
+   ========================================== */
+.p {
+  margin: 1.4rem 0;
+  padding: 0;
+  color: var(--font2);
+  text-align: left;
+}
+.p:first-child {
+  margin-top: 0;
+}
+.p:last-child {
+  margin-bottom: 0;
+}
+
+/* ==========================================
+   2. 참조 컴포넌트 (Reference)
+   ========================================== */
+.ref {
+  position: relative;
+  width: 100%;
+  margin: 1.4rem 0;
+  padding-left: 1.9rem;
+  color: var(--font3);
+  font-size: 1.4rem;
+}
+.ref:first-child {
+  margin-top: 0;
+}
+.ref:last-child {
+  margin-bottom: 0;
+}
+.ref + .ref {
+  margin-top: 1.4rem;
+}
+.ref::before {
+  content: '※';
+  position: absolute;
+  top: 0;
+  left: 0;
+  vertical-align: 0;
+  font-family: 'inherit';
+}
+
+/* 중앙 정렬 형태 통합 */
+.ref.center,
+.center .ref {
+  padding-left: var(--indent);
+}
+.ref.center::before,
+.center .ref::before {
+  position: static;
+  margin-right: 0.6rem;
+  padding: 0;
+}
+.big-font .ref {
+  font-size: 1.6rem;
+}
+
+/* ==========================================
+   3. 텍스트 강조 유틸리티 (Color Utilities)
+   ========================================== */
+.blue {
+  color: var(--blue) !important;
+}
+.red {
+  color: var(--red) !important;
+}
+.point {
+  color: var(--point) !important;
+}
+.emphasis {
+  color: var(--blue) !important;
+  font-weight: bold !important;
+}

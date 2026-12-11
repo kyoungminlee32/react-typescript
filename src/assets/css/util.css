@@ -1,0 +1,356 @@
+@charset "utf-8";
+
+/* 툴팁 */
+.tooltip {
+  display: inline-flex;
+  position: relative;
+  width: 2.4rem;
+  margin: 0;
+  vertical-align: middle;
+}
+.tooltip > .trigger {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 2.4rem;
+  height: 2.4rem;
+  background: url(../imgs/ico/common/ico-tooltip.png) no-repeat 0 / cover;
+  transform: translateY(-50%);
+}
+.tooltip > .panel {
+  display: none;
+  position: absolute;
+  top: 1.6rem;
+  left: 0;
+  padding: 2.2rem 2rem;
+  border: 1px solid var(--line2);
+  border-radius: 1.6rem;
+  background-color: var(--bg-root);
+  color: var(--font2);
+  font-style: normal;
+  font-weight: normal;
+  font-size: 1.4rem;
+  line-height: 1.5;
+  text-decoration: none;
+  text-align: left;
+  box-shadow: 0 0.2rem 0.8rem rgba(0, 0, 0, 0.05);
+}
+.tooltip.-active > .panel {
+  display: block;
+  z-index: 90;
+}
+.tooltip.-reversed > .panel {
+  top: auto;
+  bottom: 1.7rem;
+}
+/* .tooltip > .panel > .close {
+  position: absolute;
+  top: 2rem;
+  right: 2rem;
+  width: 2.4rem;
+  height: 2.4rem;
+  background: url(../imgs/ico/common/ico-tooltip-close.png) no-repeat 0 0 /
+    cover;
+} */
+.tooltip > .panel > .title {
+  display: block;
+  margin-bottom: 1.2rem;
+  color: var(--font1);
+  font-weight: bold;
+  font-size: 1.6rem;
+  padding-right: 2.4rem;
+}
+.tooltip > .panel > .t-content {
+  display: block;
+  padding-right: 2.8rem;
+}
+.tooltip > .panel > .title + .t-content {
+  padding-right: 0;
+}
+.tooltip > .panel > span:first-child {
+  margin-top: 0;
+}
+.tooltip > .panel span.dot {
+  display: block;
+  position: relative;
+  margin-top: 0.6rem;
+  padding-left: 1.2rem;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+.tooltip > .panel span.dot::before {
+  display: block;
+  content: '';
+  position: absolute;
+  top: 0.8rem;
+  left: 0;
+  width: 0.4rem;
+  height: 0.4rem;
+  border-radius: 50%;
+  background-color: var(--font2);
+}
+
+.label + .tooltip {
+  margin-bottom: 0.2rem;
+}
+
+.tooltip-button {
+  display: inline-block;
+  width: 2.4rem !important;
+  height: 2.4rem !important;
+  background: url(../imgs/ico/common/ico-tooltip.png) no-repeat 0 / cover;
+  margin: 0;
+  vertical-align: middle;
+}
+
+/* ==== 상품상세 ==== */
+.product-detail-wrap {
+  padding-top: 1.6rem;
+  text-align: left;
+}
+
+.page .product-detail-wrap {
+  padding-top: 0.8rem;
+}
+
+.fixer.-jsProcuctBtn {
+  display: none;
+}
+
+.fixer.-jsProcuctBtn.-active {
+  display: block;
+}
+
+.product-detail-wrap .floating-wrap {
+  top: 5.4rem;
+}
+
+.product-detail-wrap .procuct-summary .info-area {
+  padding-bottom: 3.6rem;
+}
+
+.product-detail-wrap .procuct-summary .info-area .title-area {
+  margin-bottom: 5.6rem;
+}
+
+.product-detail-wrap .procuct-summary .info-area .flag-area > span:not(.badge) {
+  font-size: 1.6rem;
+  font-weight: 500;
+}
+
+.product-detail-wrap .procuct-summary .info-area .top-para {
+  font-size: 1.6rem;
+  color: var(--F03);
+  margin-top: 1rem;
+}
+
+.product-detail-wrap .procuct-summary .info-area h2 {
+  font-size: 2.6rem;
+  font-weight: 600;
+  line-height: 3.2rem;
+  word-break: break-all;
+}
+
+.product-detail-wrap .procuct-summary .info-area .top-para + h2 {
+  margin-top: 0.8rem;
+}
+
+.product-detail-wrap .procuct-summary .info-area .under-para {
+  font-size: 2rem;
+  font-weight: 600;
+  line-height: 1.7rem;
+  margin-top: 0.6rem;
+}
+
+.product-detail-wrap .procuct-summary .info-area .under-para.-sm {
+  font-size: 1.5rem;
+  font-weight: 500;
+  line-height: 1.8rem;
+  margin-top: 1rem;
+  color: var(--F03);
+}
+
+.product-detail-wrap .procuct-summary .info-area .hashtag {
+  font-size: 1.5rem;
+  color: var(--font3);
+  line-height: 1.7rem;
+  margin-top: 1.2rem;
+}
+
+.product-detail-wrap .procuct-summary .info-area .hashtag > span {
+  display: inline-block;
+  margin-right: 1.2rem;
+}
+
+.product-detail-wrap .procuct-summary .info-area .ul {
+  margin-top: 1.8rem;
+}
+
+.product-detail-wrap .procuct-summary .info-area .ul > li {
+  font-size: 1.3rem;
+  line-height: 1.8rem;
+}
+
+.product-detail-wrap .procuct-summary .info-area .ul > li + li {
+  margin-top: 0.6rem;
+}
+
+.product-detail-wrap .procuct-summary .info-area .ul.-normal > li {
+  padding: 0;
+}
+
+.product-detail-wrap .procuct-summary .top-join-btn {
+  padding-top: 3.6rem;
+}
+
+.product-detail-wrap .procuct-summary .top-join-btn .button.-lg.-primary {
+  min-height: 5.6rem;
+}
+
+.product-detail-wrap .procuct-summary .info-area .product-cost-area .inner {
+  display: flex;
+  align-items: center;
+}
+
+.product-detail-wrap
+  .procuct-summary
+  .info-area
+  .product-cost-area
+  .inner.-other {
+  align-items: flex-start;
+}
+
+.product-detail-wrap
+  .procuct-summary
+  .info-area
+  .product-cost-area
+  .inner.-other
+  dl
+  + dl {
+  margin-left: 3.2rem;
+}
+
+.product-detail-wrap
+  .procuct-summary
+  .info-area
+  .product-cost-area
+  .inner.-other
+  dl:first-child {
+  max-width: 18rem;
+}
+
+.product-detail-wrap
+  .procuct-summary
+  .info-area
+  .product-cost-area
+  .inner
+  + .inner {
+  margin-top: 2.4rem;
+}
+
+.product-detail-wrap .procuct-summary .info-area .product-cost-area .inner dt {
+  font-size: 1.3rem;
+  color: var(--F03);
+  line-height: 1.8rem;
+  font-weight: 500;
+}
+
+.product-detail-wrap .procuct-summary .info-area .product-cost-area .inner dd {
+  font-size: 3.6rem;
+  font-weight: 600;
+  line-height: 4.3rem;
+}
+
+.product-detail-wrap
+  .procuct-summary
+  .info-area
+  .product-cost-area
+  .inner
+  dd.cost-para {
+  font-size: 1.3rem;
+  color: var(--F04);
+  margin-top: 0rem;
+  line-height: 1.2rem;
+  margin-top: 0.6rem;
+  font-weight: 400;
+}
+
+.product-detail-wrap
+  .procuct-summary
+  .info-area
+  .product-cost-area
+  .inner
+  .daesh {
+  width: 2.1rem;
+  margin: 1.8rem 0.8rem 0 0.8rem;
+  text-align: center;
+  font-size: 1.8rem;
+  font-weight: 500;
+}
+
+.product-detail-wrap .procuct-summary .info-area .product-cost-area .cost-para {
+  font-size: 1.3rem;
+  color: var(--F04);
+  margin-top: 0.8rem;
+}
+
+.product-detail-wrap
+  .procuct-summary
+  .info-area
+  .product-cost-area.-center-item
+  .inner {
+  justify-content: space-around;
+  text-align: center;
+}
+
+/* 2025-01-28 폰트 사이즈 수정 */
+.product-detail-wrap
+  .procuct-summary
+  .info-area
+  .product-cost-area.-center-item
+  .inner
+  dd {
+  font-size: 2rem;
+}
+
+/* //2025-01-28 폰트 사이즈 수정 */
+.product-detail-wrap .procuct-summary .info-area .product-dl-list {
+  margin-top: 4rem;
+}
+
+.product-detail-wrap .procuct-summary .info-area .product-dl-list > li dl {
+  display: flex;
+  align-items: flex-start;
+}
+
+.product-detail-wrap .procuct-summary .info-area .product-dl-list > li dl dt {
+  font-size: 1.5rem;
+  color: var(--F04);
+  flex: 0 0 9rem;
+  display: flex;
+  align-items: center;
+  margin-right: 1.2rem;
+  line-height: 1.8rem;
+  white-space: nowrap;
+}
+
+.product-detail-wrap
+  .procuct-summary
+  .info-area
+  .product-dl-list
+  > li
+  dl
+  dt::before {
+  content: '';
+  display: inline-block;
+  width: 32px;
+  height: 32px;
+  flex: 0 0 3.2rem;
+  background: no-repeat center;
+  background-size: contain;
+  margin-right: 0.2rem;
+}
+
+.product-detail-wrap .procuct-summary .info-area .product-dl-list > li dl dd {
+  margin-top: 0.4rem;
+}

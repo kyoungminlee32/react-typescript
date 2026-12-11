@@ -1,0 +1,170 @@
+@charset "utf-8";
+
+/* ==========================================
+   1. 폼 필드 기본 레이아웃 (Form Field Base)
+   ========================================== */
+.field {
+  margin-top: 5rem;
+}
+.field:first-child {
+  margin-top: 0;
+}
+.field > label {
+  display: block;
+  margin-bottom: 1.2rem;
+  color: var(--font3);
+  font-size: 1.4rem;
+  text-align: left;
+}
+.field p {
+  margin-top: 1.2rem;
+  color: var(--font3);
+  font-size: 1.3rem;
+  line-height: 1.35;
+  text-align: left;
+}
+.field :global(.-custom) > li + li {
+  margin-top: 0.3rem;
+}
+
+/* ==========================================
+   2. 텍스트 인풋 컴포넌트 (Text Input)
+   ========================================== */
+.input-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  width: 100%;
+  height: 5.4rem;
+  border: 1px solid var(--line1);
+  border-radius: 1.2rem;
+  padding: 1.2rem 2rem;
+  transition: border 0.3s;
+}
+.input-wrap > input {
+  flex: 1;
+  background-color: transparent;
+  color: var(--font1);
+  font-size: 1.8rem;
+  line-height: 2.4rem;
+  font-weight: 500;
+  text-align: left;
+}
+.-focused .input-wrap {
+  border-color: var(--point);
+}
+.input-wrap > input::placeholder {
+  color: var(--font5);
+  font-size: 1.8rem;
+  font-weight: 500;
+  text-align: left;
+  letter-spacing: -0.1rem;
+}
+.-disabled .input-wrap input {
+  color: var(--font5);
+}
+.-disabled .input-wrap .space {
+  color: var(--font5);
+}
+.input-wrap > input[type='password'] {
+  letter-spacing: 1rem;
+}
+.input-wrap > .input[data-bankcode]::before,
+.input-wrap > .input[data-conuntrycode]::before {
+  vertical-align: -0.8rem;
+}
+.input-wrap .clear {
+  width: 1.8rem;
+  height: 1.8rem;
+  background: var(--clear-icon) no-repeat 0 0 / cover;
+  opacity: 0;
+}
+.input-wrap .clear:focus,
+.-focused .clear {
+  z-index: 1;
+  opacity: 1;
+}
+.input-wrap .clear:focus {
+  outline: auto;
+}
+:global(.-custom) {
+  margin-top: 1.2rem;
+}
+.info {
+  width: 100%;
+  margin-top: 1.2rem;
+  font-size: 1.3rem;
+  line-height: 1.35;
+  color: var(--font3);
+}
+.-success label,
+.-success p {
+  color: var(--point) !important;
+}
+.-success input {
+  border-color: var(--point) !important;
+}
+.-error label,
+.-error p {
+  color: var(--red) !important;
+}
+.-error input {
+  border-color: var(--red) !important;
+}
+.field .text-count {
+  margin-top: 1.4rem;
+  padding: 0 var(--indent);
+  color: var(--font3);
+  font-size: 1.4rem;
+  text-align: right;
+}
+.field .text-count.-limit {
+  color: var(--red);
+}
+.field .total::before {
+  content: ' / ';
+}
+.icon-button {
+  display: inline-flex;
+  position: relative;
+  width: 2.4rem;
+  height: 2.4rem;
+  background-color: transparent;
+}
+.icon-button.-search {
+  background: var(--ico-search) no-repeat 0 / 2.4rem;
+}
+.icon-button.-calendar {
+  background: var(--ico-calendar) no-repeat 0 / 2.4rem;
+}
+.space {
+  font-size: 1.8rem;
+  padding-left: 0.2rem;
+  height: 2.4rem;
+}
+/* ==========================================================
+  3. 아이콘 및 이미지 경로 변수 (라이트 / 다크모드)
+========================================================== */
+:root {
+  --clear-icon: url(@/assets/imgs/ico/common/ico-clear.svg);
+  --ico-search: url(@/assets/imgs/ico/common/ico-search.png);
+  --ico-calendar: url(@/assets/imgs/ico/common/ico-calendar.png);
+}
+
+:global(body.dark-mode) {
+  --clear-icon: url(@/assets/imgs/ico/common/dark-mode/ico-clear.png);
+  --ico-search: url(@/assets/imgs/ico/common/dark-mode/ico-search.png);
+  --ico-calendar: url(@/assets/imgs/ico/common/dark-mode/ico-calendar.png);
+}
+
+/* ==========================================
+   global custom
+   ========================================== */
+:global(.mixCase) .input-wrap {
+  display: flex;
+  flex-wrap: wrap;
+}
+:global(.right) .input-wrap input {
+  text-align: right;
+  padding-right: 0.2rem;
+}

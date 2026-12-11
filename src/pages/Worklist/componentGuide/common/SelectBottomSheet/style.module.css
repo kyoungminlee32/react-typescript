@@ -1,0 +1,44 @@
+@charset "utf-8";
+
+.options li,
+.options .option {
+  display: flex;
+  align-items: center;
+}
+
+.options li + li {
+  border-top: 1px solid var(--line2);
+}
+
+.options .option {
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  width: 100%;
+  min-height: 6.4rem;
+  padding: 1.9rem var(--indent);
+  background-color: transparent;
+  color: var(--font1);
+  font-weight: bold;
+  font-size: 1.8rem;
+  line-height: 1.4;
+  text-align: left;
+  transition: background-color 0.6s;
+}
+
+.options button.option:active {
+  background-color: var(--bg1);
+  transition: none;
+}
+
+.options button[disabled] {
+  color: var(--font5);
+}
+
+.options .sub {
+  display: block;
+  width: 100%;
+  margin-top: 0.2rem;
+  color: var(--font3);
+  font-weight: normal;
+  font-size: 1.4rem;
+}

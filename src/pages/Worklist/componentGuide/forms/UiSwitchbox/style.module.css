@@ -1,0 +1,377 @@
+@charset "utf-8";
+
+/* ==========================================================
+  1. 컴포넌트 전용 CSS 커스텀 변수 (Checkbox)
+========================================================== */
+body,
+:root {
+  /* switch */
+  --bg-switch: var(--G05);
+  --bg-switch-checked: var(--point);
+  --bg-switch-disabled: var(--G09);
+  --bg-switch-checked-disabled: var(--G08);
+  --border-switch: var(--G05);
+  --border-switch-checked: var(--point);
+  --border-switch-disabled: var(--G09);
+  --color-switch: var(--F10);
+  --color-switch-disabled: var(--F06);
+  --color-switch-checked-disabled: var(--F10);
+  /* segment tabs */
+  --bg-subs: var(--G01);
+  --color-subs: var(--F10);
+  --bg-segments: var(--G09);
+  --bg-segments-active: var(--G10);
+  --border-segments: var(--G06);
+  --border-segments-active: var(--G01);
+  --color-segments: var(--F04);
+  --color-segments-active: var(--G01);
+  --value-auth-number: var(--F06);
+}
+:global(body.dark-mode) {
+  /* switch */
+  --bg-switch: var(--G05);
+  --bg-switch-checked: var(--point);
+  --bg-switch-disabled: var(--G08);
+  --bg-switch-checked-disabled: var(--G08);
+  --border-switch: var(--G05);
+  --border-switch-checked: var(--point);
+  --border-switch-disabled: var(--G07);
+  --color-switch: var(--F01);
+  --color-switch-disabled: var(--F04);
+  --color-switch-checked-disabled: var(--G06);
+  /* segment tabs */
+  --bg-subs: var(--G01);
+  --color-subs: var(--F10);
+  --bg-segments: transparent;
+  --bg-segments-active: var(--G10);
+  --border-segments: var(--G06);
+  --border-segments-active: var(--G01);
+  --color-segments: var(--F04);
+  --color-segments-active: var(--G01);
+  --value-auth-number: var(--F06);
+}
+
+/* ==========================================================
+  2. 기본 스위치 레이아웃 및 스타일 (.checkbox)
+========================================================== */
+.switch {
+  display: inline-block;
+  font-size: 0;
+  vertical-align: middle;
+  position: relative;
+}
+.switch input {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 3rem;
+  width: 5.2rem;
+  border-radius: 2.6rem;
+  vertical-align: top;
+}
+.label-group .switch {
+  display: flex;
+  align-items: center;
+}
+.label-group .switch label,
+.notice-area .switch label {
+  padding-left: 4rem;
+}
+.switch label {
+  display: inline-block;
+  height: 3rem;
+  padding: 0.1rem 0 0.1rem 6.2rem;
+  color: var(--font1);
+  font-size: 1.6rem;
+  line-height: 1.5;
+  vertical-align: top;
+  cursor: pointer;
+  line-height: 1.7;
+}
+.switch label::before,
+.switch label::after {
+  content: '';
+  position: absolute;
+}
+.switch label::before {
+  top: 0;
+  left: 0;
+  width: 5.2rem;
+  height: 3rem;
+  background-color: var(--bg-switch);
+  border-color: var(--bg-switch);
+  border-radius: 2.6rem;
+  transition:
+    border-color 0.4s,
+    background-color 0.4s;
+}
+.switch label::after {
+  top: 0.2rem;
+  left: 0.2rem;
+  width: 2.6rem;
+  height: 2.6rem;
+  border-radius: 50%;
+  background-color: var(--color-switch);
+  box-shadow: 0.1rem 0.1rem 0.5rem 0.1rem rgba(0, 0, 0, 0.1);
+  transition: transform 0.4s cubic-bezier(1, 0, 0.5, 1);
+}
+.switch input:checked ~ label::before {
+  border-color: var(--border-switch-checked);
+  background-color: var(--bg-switch-checked);
+}
+.switch input:checked ~ label::after {
+  opacity: 1;
+  transform: translateX(2.2rem);
+  transition: transform 0.4s cubic-bezier(1, 0, 0.5, 1);
+}
+.switch input[disabled] ~ label {
+  color: var(--color-switch-disabled);
+  cursor: default;
+}
+.switch input[disabled] ~ label::before {
+  background-color: var(--bg-switch-disabled);
+}
+.switch input[disabled] ~ label::after {
+  box-shadow: none;
+  background-color: var(--color-switch-checked-disabled);
+}
+
+/* ==========================================================
+  3. 상태별 스타일 (Checked, Disabled, Mono)
+========================================================== */
+/* Checked 상태 */
+.switch input:checked ~ label::before {
+  border-color: var(--border-switch-checked);
+  background-color: var(--bg-switch-checked);
+}
+.switch input:checked ~ label::after {
+  opacity: 1;
+  transform: translateX(2.2rem);
+  transition: transform 0.4s cubic-bezier(1, 0, 0.5, 1);
+}
+
+/* Disabled 상태 */
+.switch input[disabled]:checked ~ label {
+  color: var(--font4);
+}
+.switch input[disabled]:checked ~ label::before {
+  border: none;
+  background-color: var(--bg-switch-checked-disabled);
+}
+.switch input[disabled]:checked ~ label::after {
+  background-color: var(--color-switch-checked-disabled);
+  box-shadow: 0.1rem 0.1rem 0.5rem 0.1rem rgba(0, 0, 0, 0.1);
+}
+
+/* ==========================================================
+  4. 소형 체크박스 변형 (.-sm)
+========================================================== */
+.switch.-sm input,
+.label-group .switch input {
+  width: 4rem;
+  height: 2.4rem;
+}
+.switch.-sm label,
+.label-group .switch label,
+.notice-area .switch label {
+  padding-left: 4.8rem;
+  font-size: 1.4rem;
+  line-height: 1.5;
+  height: 2.4rem;
+}
+.switch.-sm label::before,
+.label-group .switch label::before,
+.notice-area .switch label::before {
+  width: 4rem;
+  height: 2.4rem;
+}
+.switch.-sm label::after,
+.label-group .switch label::after,
+.notice-area .switch label::after {
+  width: 2rem;
+  height: 2rem;
+}
+.switch.-sm input:checked ~ label::after,
+.label-group .switch input:checked ~ label::after,
+.notice-area .switch input:checked ~ label::after {
+  transform: translateX(1.6rem);
+}
+.switch.-sm.-textless label {
+  margin-left: 0;
+  padding-left: 3.4rem;
+}
+.switch.-reverse {
+  width: auto !important;
+}
+.switch.-reverse input,
+.switch.-reverse label::before,
+.switch.-reverse label::after,
+.switch.-reverse input:checked ~ label::after {
+  right: 0;
+  left: auto;
+}
+.switch.-reverse label {
+  padding-left: 0;
+  padding-right: 6.2rem;
+}
+.switch.-reverse label::after {
+  transform: translateX(-2.4rem);
+}
+.switch.-reverse input:checked ~ label::after {
+  transform: translateX(-0.1rem);
+}
+.-reverse.label-group {
+  display: flex;
+  align-items: center;
+  margin-bottom: 1.2rem;
+  height: auto;
+  width: 100% !important;
+  min-height: 1.9rem;
+  justify-content: space-between;
+}
+.switch.-reverse.-sm label::after {
+  transform: translateX(-1.8rem);
+}
+.switch.-reverse.-sm input:checked ~ label::after {
+  transform: translateX(-0.2rem);
+}
+.swithchInput {
+  margin-top: 0;
+}
+.swithchInput > label {
+  margin: 0;
+}
+/* ==========================================
+   5. CSS 변수 및 다크모드 대응 (Variables)
+   ========================================== */
+:root {
+  --ico-tooltip: url(@/assets/imgs/ico/common/ico-tooltip.png);
+  --ico-tooltip-active: url(@/assets/imgs/ico/common/ico-tooltip-active.png);
+  --ico-tooltip-close: url(@/assets/imgs/ico/common/ico-tooltip-close.png);
+}
+
+:global(body.dark-mode) {
+  --ico-tooltip: url(@/assets/imgs/ico/common/dark-mode/ico-tooltip.png);
+  --ico-tooltip-active: url(@/assets/imgs/ico/common/dark-mode/ico-tooltip-active.png);
+  --ico-tooltip-close: url(@/assets/imgs/ico/common/dark-mode/ico-tooltip-close.png);
+}
+
+/* ==========================================================
+  6. 툴팁
+========================================================== */
+.tooltip {
+  display: inline-flex;
+  position: relative;
+  width: 1.8rem;
+  margin: 0 0.4rem;
+  vertical-align: middle;
+}
+
+.tooltip > .trigger {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 1.8rem;
+  height: 1.8rem;
+  background: var(--ico-tooltip) no-repeat 0 / 1.8rem;
+  vertical-align: middle;
+  transform: translateY(-58%);
+}
+
+.tooltip.-active > .trigger {
+  background-image: var(--ico-tooltip-active);
+}
+
+.tooltip > .trigger [class^='icons-'] {
+  color: #999;
+  font-size: 2rem;
+  top: 50%;
+  left: 50%;
+  -webkit-transform: translate(-50%, -50%);
+  transform: translate(-50%, -50%);
+}
+
+.tooltip.-active > .trigger [class^='icons-'] {
+  color: #222;
+}
+
+.tooltip > .panel {
+  display: none;
+  position: absolute;
+  top: 1.4rem;
+  left: 0;
+  padding: 1.3rem 4.7rem 1.3rem 2rem;
+  border: 1px solid var(--line2);
+  border-radius: 0.4rem;
+  background-color: var(--bg-root);
+  color: var(--font1);
+  font-style: normal;
+  font-weight: normal;
+  font-size: 1.4rem;
+  line-height: 1.5;
+  text-decoration: none;
+  text-align: left;
+}
+
+.tooltip.-active > .panel {
+  display: block;
+  z-index: 1000;
+}
+
+.tooltip.-reversed > .panel {
+  top: auto;
+  bottom: 1.7rem;
+}
+
+.tooltip > .panel > .close {
+  position: absolute;
+  top: 0.9rem;
+  right: 1.2rem;
+  width: 2.8rem;
+  height: 2.8rem;
+  background: var(--ico-tooltip-close) no-repeat 0 0 / cover;
+}
+
+.tooltip > .panel > .title {
+  display: block;
+  margin-bottom: 1.2rem;
+  color: var(--font1);
+  font-weight: bold;
+  font-size: 1.7rem;
+}
+
+.tooltip > .panel > span:not(.title) {
+  display: block;
+  position: relative;
+  margin-top: 0.0667em;
+  padding-left: 0.66667em;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+
+.tooltip > .panel > span:first-child {
+  margin-top: 0;
+}
+
+.tooltip > .panel > span:not(.title):before {
+  content: '';
+  position: absolute;
+  top: 0.66667em;
+  left: 0;
+  width: 0.2em;
+  height: 0.2em;
+  border-radius: 50%;
+  background-color: var(--font2);
+}
+
+.dark-mode .tooltip > .trigger {
+  background-image: var(--ico-tooltip);
+}
+
+.dark-mode .tooltip.-active > .trigger {
+  background-image: var(--ico-tooltip-active);
+}
+
+.dark-mode .tooltip > .panel > .close {
+  background-image: var(--ico-tooltip-close);
+}

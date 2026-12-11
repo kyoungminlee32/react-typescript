@@ -1,0 +1,168 @@
+@charset "utf-8";
+
+/* ==========================================
+   단독 제목 (Heading)
+   ========================================== */
+.h1 {
+  margin-bottom: 0.9rem;
+  font-size: 2.6rem;
+  font-weight: bold;
+  line-height: 1.4;
+  letter-spacing: -0.08rem;
+}
+
+/* H1 그룹 */
+.h1-group {
+  margin-bottom: 5.6rem;
+}
+.h1-group .h1 {
+  margin: 0;
+}
+.h1-group .desc {
+  margin: 1.3rem 0;
+  color: var(--font2);
+  font-size: 1.5rem;
+}
+.left + .h1-group {
+  margin: 3.2rem 0 2.4rem;
+}
+.h1-group + .dls {
+  margin-top: 3.2rem;
+}
+
+/* 개별 헤더 기능 아이콘 이미지 매칭 */
+/* 헤더 버튼 */
+.header .func {
+  display: flex;
+  align-items: center;
+  height: 2.4rem;
+  background-color: transparent;
+  font-size: 1.4rem;
+  white-space: nowrap;
+  color: var(--F02);
+}
+.hide {
+  overflow: hidden !important;
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+  clip: rect(1px, 1px, 1px, 1px) !important;
+  clip-path: inset(50%) !important;
+}
+.header .func.-back {
+  width: 2.4rem;
+  background: url(../../../assets/imgs/ico/common/ico-func-back.png) no-repeat
+    0 / cover;
+}
+.header .func.-home {
+  width: 2.4rem;
+  background: url(../../../assets/imgs/ico/common/ico-func-home.png) no-repeat
+    50% / 2.4rem 2.4rem;
+}
+.header .func.-menu {
+  width: 2.4rem;
+  background: url(../../../assets/imgs/ico/common/ico-func-menu.png) no-repeat
+    0 / cover;
+}
+.header .func.-cs {
+  width: 2.4rem;
+  background: url(../../../assets/imgs/ico/common/ico-func-cs.png) no-repeat 0 /
+    cover;
+}
+.header .func.-close {
+  width: 2.4rem;
+  background: url(../../../assets/imgs/ico/common/ico-func-close.png) no-repeat
+    0 / cover;
+}
+.header .func.-search {
+  width: 2.4rem;
+  background: url(../../../assets/imgs/ico/common/ico-func-search.png) no-repeat
+    0 / cover;
+}
+.header .func.-download {
+  width: 2.4rem;
+  background: url(../../../assets/imgs/ico/common/ico-download.png) no-repeat
+    0 / cover;
+}
+.header .func.-cart {
+  width: 2.4rem;
+  background: url(../../../assets/imgs/ico/common/ico-func-cart.png) no-repeat
+    0 / cover;
+}
+/* 헤더 알림/활성화 뱃지 표시 */
+.header .func.-active {
+  position: relative;
+}
+.header .func.-active:after {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: -0.3rem;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background-color: #f00;
+}
+/* 페이지 */
+
+.header {
+  display: block;
+  height: 5rem;
+}
+.header .inner {
+  display: flex;
+  align-items: center;
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 200;
+  width: 100%;
+  height: 5rem;
+  padding: 0.5rem var(--in);
+  background-color: var(--bg-root);
+}
+.header .title {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  max-width: calc(100% - 18rem);
+  color: var(--font1);
+  font-weight: bold;
+  font-size: 1.6rem;
+  line-height: 1.2;
+  text-align: left;
+  transform: translate(-50%, -50%);
+  letter-spacing: -0.1rem;
+}
+.header .title.-expand {
+  max-width: calc(100% - 11rem);
+}
+.header .title > a {
+  display: block;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.header .funcs {
+  display: flex;
+  position: absolute;
+  top: 50%;
+  transform: translate3d(0, 0, 0);
+  margin-top: -1.2rem;
+}
+.header .funcs * {
+  transform: translate3d(0, 0, 0);
+}
+.header .funcs:first-child {
+  left: var(--in);
+}
+.header .funcs:last-child {
+  right: var(--in);
+}

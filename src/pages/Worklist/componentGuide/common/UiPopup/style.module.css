@@ -1,0 +1,70 @@
+@charset "utf-8";
+
+/* 레이어 */
+.popup {
+  overflow: hidden;
+  visibility: hidden;
+  opacity: 0;
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  z-index: 1000;
+  width: 100%;
+  background-color: var(--bg-root);
+  transform: translate3d(0, 100%, 0);
+  transition: transform 0.4s;
+}
+.popup.-active {
+  visibility: visible;
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  transition: transform 0.4s;
+}
+.popup .container {
+  height: 100%;
+}
+.popup .header .inner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 6.4rem;
+  padding: 0 var(--in);
+}
+.popup .header .title {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  color: var(--font1);
+  font-weight: bold;
+  font-size: 1.7rem;
+}
+.popup .contents {
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  width: 100%;
+  height: calc(100vh - 6.4rem);
+}
+.popup .content {
+  flex: 1;
+  flex-shrink: 0;
+  padding: 2.8rem var(--in) 2rem;
+}
+/* :has() 구형 미지원 브라우저 */
+@supports selector(:has(*)) {
+  .popup .content:has(+ .fixer) {
+    padding-bottom: 13.6rem;
+  }
+}
+.popup .content.-full {
+  padding: 0;
+}
+.popup .fixer {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  z-index: 100;
+  padding: 1rem var(--in) 3rem;
+  background-color: var(--bg-root);
+}

@@ -1,0 +1,12 @@
+@charset "utf-8";
+
+.noScroll {
+  overflow: hidden;
+  height: 100%;
+  width: 100%;
+  position: fixed;
+}
+.withFixedBtn {
+  position: relative;
+  padding-bottom: 6rem;
+}

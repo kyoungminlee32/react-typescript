@@ -1,0 +1,106 @@
+@charset "utf-8";
+
+/* DARK MODE PALETTE */
+/* --G : Common Gray Dark  --F : Font Dark   --BG : Blue Gray Dark */
+
+/* DARK MODE SEMANTIC TOKENS */
+.dark-mode {
+  /* 가이드 */
+  --D1: #222;
+  --D2: #333;
+
+  --M1: #111;
+  --M2: #222;
+  --M3: #333;
+  --M4: #555;
+  --M5: #767676;
+  --M6: #999;
+  --M7: #bbb;
+  --M8: #e6e6e6;
+  --M9: #fff;
+
+  /* DARK MODE primary scale */
+  --P11: #e0f3e8;
+  --P12: #abe9c5;
+  --P13: #71e5a1;
+  --P14: #3bc774;
+  --P15: #0f8f44;
+  --P16: #12743a;
+  --P17: #0d572b;
+  --P18: #093f1f;
+  --P19: #0a361c;
+  --P20: #062512;
+
+  /* DARK MODE gray scale */
+  --G01: #ffffff;
+  --G02: #e6e6e6;
+  --G03: #d0d0d0;
+  --G04: #b0b0b0;
+  --G05: #909090;
+  --G06: #707070;
+  --G07: #505050;
+  --G08: #404040;
+  --G09: #303030;
+  --G10: #212121;
+
+  /* DARK MODE font scale */
+  --F01: #ffffff;
+  --F02: #f2f2f2;
+  --F03: #d9d9d9;
+  --F04: #bfbfbf;
+  --F05: #a6a6a6;
+  --F06: #909090;
+  --F07: #767676;
+  --F08: #505050;
+  --F09: #343434;
+  --F10: #121212;
+
+  /* DARK MODE blue gray scale */
+  --BG01: #f3f5f8;
+  --BG02: #ebeff6;
+  --BG03: #d9dfeb;
+  --BG04: #bcc2cf;
+  --BG05: #a2a8b2;
+  --BG06: #828894;
+  --BG07: #656a73;
+  --BG08: #4f5359;
+  --BG09: #414448;
+  --BG10: #35383b;
+
+  /* common ui */
+
+  --dimmed1: rgba(17, 17, 17, 0);
+  --dimmed2: rgba(17, 17, 17, 0.8);
+  --dimmed3: rgba(17, 17, 17, 0.85);
+}
+#colour1.dark-mode {
+  --bg-highlight: var(--P14);
+}
+
+#colour2.dark-mode {
+  --bg-highlight: var(--P24);
+}
+
+#colour3.dark-mode {
+  --bg-highlight: var(--P34);
+}
+
+#colour4.dark-mode {
+  --bg-highlight: var(--P44);
+}
+
+#colour5.dark-mode {
+  --bg-highlight: var(--P54);
+}
+
+#colour6.dark-mode {
+  --bg-highlight: var(--P64);
+}
+
+#colour7.dark-mode {
+  --bg-highlight: var(--P74);
+}
+
+#colour8.dark-mode {
+  --bg-highlight: var(--P84);
+}
