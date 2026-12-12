@@ -83,6 +83,7 @@ export const UiSwitchbox = ({
           checked={checked}
           disabled={disabled}
           onChange={handleChange}
+          className='hide'
         />
         <label htmlFor={id}>
           {label}

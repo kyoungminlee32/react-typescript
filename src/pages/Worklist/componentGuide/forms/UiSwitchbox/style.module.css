@@ -62,12 +62,18 @@ body,
 }
 .switch input {
   position: absolute;
-  top: 0;
-  left: 0;
-  height: 3rem;
-  width: 5.2rem;
-  border-radius: 2.6rem;
-  vertical-align: top;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+  opacity: 0;
+  -webkit-appearance: none;
+  appearance: none;
 }
 .label-group .switch {
   display: flex;
@@ -114,26 +120,6 @@ body,
   background-color: var(--color-switch);
   box-shadow: 0.1rem 0.1rem 0.5rem 0.1rem rgba(0, 0, 0, 0.1);
   transition: transform 0.4s cubic-bezier(1, 0, 0.5, 1);
-}
-.switch input:checked ~ label::before {
-  border-color: var(--border-switch-checked);
-  background-color: var(--bg-switch-checked);
-}
-.switch input:checked ~ label::after {
-  opacity: 1;
-  transform: translateX(2.2rem);
-  transition: transform 0.4s cubic-bezier(1, 0, 0.5, 1);
-}
-.switch input[disabled] ~ label {
-  color: var(--color-switch-disabled);
-  cursor: default;
-}
-.switch input[disabled] ~ label::before {
-  background-color: var(--bg-switch-disabled);
-}
-.switch input[disabled] ~ label::after {
-  box-shadow: none;
-  background-color: var(--color-switch-checked-disabled);
 }
 
 /* ==========================================================
